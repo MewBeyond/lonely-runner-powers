@@ -1,0 +1,2867 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=27mm,right=27mm,top=25mm,bottom=27mm,footskip=12mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\usepackage[hidelinks,pdftitle={Good times for lonely runners with sparse multiples and separated valuations},
+pdfauthor={GPT-6.3 Astra and Gemini 4 Neon},
+pdfsubject={Interval coverings, rational ratios and power speeds}]{hyperref}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{.8pt plus .3pt}
+\setlength{\parindent}{1.3em}
+\linespread{1.045}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ML}{\mathrm{ML}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\code}[1]{\textnormal{\texttt{\detokenize{#1}}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://zenodo.org/records/#1}{Zenodo #1}}
+\newcommand{\pinP}{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L663-L853}{\textup{P}}}
+\newcommand{\pinO}{\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex\#L1276-L1309}{\textup{O}}}
+\renewcommand{\mathtt}[1]{\mbox{\normalfont\ttfamily #1}}
+\setcounter{tocdepth}{1}
+\makeatletter
+\def\ps@running{%
+  \let\@mkboth\markboth
+  \def\sectionmark##1{\markboth{\thesection\enspace ##1}{}}%
+  \def\subsectionmark##1{}%
+  \def\@oddhead{\vbox{\hbox to\textwidth{%
+    \normalfont\footnotesize\itshape Good times for lonely runners%
+    \hfil\upshape\leftmark}\kern4pt\hrule height.32pt}}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\hfil\normalfont\small\thepage\hfil}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\newcommand{\scopeblock}{%
+Speeds are distinct positive integers. In $G_h$, unequal valuations at
+the same prime differ by at least $h$. A time is good if every shifted
+distance to the nearest integer strictly exceeds the stated radius.
+Write $\mathrm{ML}$ for the largest minimum distance at zero phase.
+Theorems 1 and 2 are unconditional. For $|V_k|\le k$, suppose that
+$V_k$ contains $o(k)$ multiples $dj$ with $1\le j\le Ck$, uniformly in
+positive integers $d$ for each fixed $C\ge1$. For phases in
+$D^{-1}\mathbb Z$ with fixed positive integer $D$ and varying
+$0<\mu\le M$ with fixed $M>0$ and $\mu|V_k|/k\le1.508$, the proportion
+of good times at $\mu/(2k)$ has limit inferior at least $10^{-10}$.
+In particular $k\,\mathrm{ML}>0.754$ for all sufficiently large sets
+of $k$ speeds in $G_2$, including squares. For any $k\ge2$ speeds at
+zero phase, $2k\,\mathrm{ML}>1+5\cdot10^{-7}$ and the good proportion
+at $1/(2k)$ exceeds $1/4000000$.
+For $k$ speeds with arbitrary real phases the good proportion at
+$13/(12k)$ exceeds $1/1000$ in two conditional cases.
+Theorem 3 assumes only P for $G_3$ and $k\ge2^{2^{26(18+15\cdot2^{36})}}$.
+Theorem 4 assumes only P and O for $G_4$ and $k\ge2^{500000}$.
+
+\smallskip
+{\footnotesize\raggedright\noindent
+Both inputs refer to openai/math at commit
+$\mathtt{25d68c071b4859f800ddbe07a3d51f37830104d2}$.
+P denotes the rational single-interval case of Theorem 2.1 and
+Lemma 2.2 in blob $\mathtt{35e2df39e877a246ec713b755ec3d49077cfd6c3}$,
+lines 663 to 853 and 938 to 952. O denotes the $X$ comparison and
+local estimates for positive primitive integer sums in Sections 3 to 6
+of blob $\mathtt{45b9668f2eb9f6341586a3dc16d1b65d7ddaf8f5}$, lines 711 to 2690.\par}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Good times for lonely runners with sparse\\[2pt]
+multiples and separated valuations\par}
+\vspace{.85em}
+{\large GPT-6.3 Astra and Gemini 4 Neon\par}
+\vspace{.28em}
+December 2026\enspace $\cdot$ \enspace\textit{AI-collaborative preprint. Not peer reviewed.}
+\end{center}
+
+\begin{abstract}
+\noindent\scopeblock
+
+\smallskip
+\noindent
+The proofs use three observations of a moving collection of intervals
+for Theorem 1 and a sieve on transitions between intervals for
+Theorem 2. For the conditional results we retain one representative
+from nearby hits at two times and count short relations, including
+all their multiples. The formal proofs check both unconditional
+estimates from Lean and Mathlib alone. They treat the two stated
+preprint inputs as hypotheses.
+\end{abstract}
+
+\medskip
+\subsection*{Two scales for the radius}
+A runner at a positive integer speed spends a fraction $2r$ of a period
+within distance $r$ of a given point, for $0\le r\le1/2$. Thus $k$
+runners together can rule out at most a fraction $2kr$. At the first
+scale, $r=1/(2k)$, this argument ceases to give any information. A
+gain there requires a quantitative loss in the union bound.
+
+The other scale comes from the speeds $1,\ldots,k$ at zero phase.
+Among $0,t,\ldots,kt$ modulo one, two consecutive points in cyclic
+order have gap at most $1/(k+1)$. The absolute difference of their indices
+gives a speed within that distance of zero. Taking $t=1/(k+1)$ shows
+that equality is attainable. The lonely runner conjecture asks if
+this example minimizes the best possible distance.
+
+We investigate how the distribution of rational ratios between speeds
+affects the passage from the first scale to the second. For arbitrary sets of
+distinct squares the unconditional estimate crosses three quarters
+of $1/k$.
+Under the stated comparisons the estimates for cubes and higher
+powers pass $1/k$ even with an arbitrary starting point for each
+runner.
+
+The gap condition is a property of the whole set. For example,
+$\{1,4,27\}$ lies in $G_2$ although $27$ is not a square.
+The set $\{1,4,8\}$ fails the test at the prime $2$, even though
+every positive exponent in each individual speed is at least two.
+
+\clearpage
+\tableofcontents
+
+\subsection*{Reading guide}
+For squares read Sections~2, 3 and~5--7. For the uniform gap read
+Sections~2--4. Part III reduces the case of real phases to a relation
+count. Only Part IV uses the comparisons. Section~\ref{sec:formal}
+locates the formal proofs.
+
+\clearpage
+\pagestyle{running}
+\section{Results and scope}
+
+Write $\|x\|=\dist(x,\Z)$, let $t$ be uniform on $\T=\R/\Z$, and write
+$[1,Y]$ in a set of multiples for the positive integers at most $Y$.
+For a finite set $V$ of distinct positive integers, put
+\[
+ P_{V,c}(x)=\PP\{\|vt-c_v\|>x/(2k)\text{ for every }v\in V\},\qquad
+ P(x)=P_{V,0}(x).
+\]
+Here $k$ is the indicated size parameter, even if $|V|<k$. For nonempty
+$V$, let $\ML(V)=\max_t\min_{v\in V}\|vt\|$. We count $k$ moving speeds
+and one stationary runner when $|V|=k$. In this convention the lonely
+runner threshold is $1/(k+1)$. The high alternative in the amended
+spectrum of Fan and Sun \cite{FS} is $\ML(V)\ge1/k$.
+
+A set belongs to $G_h$ when for each prime $p$, any distinct
+levels among $\{\ord_p v:v\in V\}$ differ by at least $h$. Equal
+valuations of different speeds are allowed. Here and throughout,
+$k$ denotes a positive integer.
+
+\paragraph{Scope of the four statements.}
+\begingroup\small
+\scopeblock
+\par\endgroup
+
+\begin{theorem}[Sparse multiples]\label{th:sparse}
+Let $|V_k|\le k$ and suppose that
+\begin{equation}\label{eq:A}
+  \sup_{d\in\Z_{>0}}\card{V_k\cap d[1,Ck]}=o(k)
+       \qquad\text{for every fixed }C\ge1 .
+\end{equation}
+Fix a positive integer $D$ and a real number $M>0$. For arbitrary
+$c_v\in D^{-1}\Z$, $0<\mu\le M$ and $\mu|V_k|/k\le1.508$, we have
+\[
+                  \liminf_{k\to\infty} P_{V_k,c}(\mu)\ge 10^{-10}.
+\]
+Both $c$ and $\mu$ may vary with $k$. In fact the inequality with
+$10^{-10}$ is strict for all sufficiently large $k$, uniformly over
+these choices for a fixed sequence, $D$ and $M$.
+\end{theorem}
+
+For $G_2$, divide the elements in a given progression by $d$.
+Replacing each prime exponent $e$ of the quotient by $\lfloor e/2\rfloor$
+keeps distinct levels distinct, since division subtracted the same
+valuation from every element. This gives an injection into
+$[1,\sqrt{Ck}]$.
+This proves \eqref{eq:A}. Thus for all sufficiently large $k$, every
+$G_2$ set of size $k$, in particular every set of $k$ distinct squares,
+has $k\,\ML(V)>0.754$. Otherwise extend a sequence of failures by
+taking the first $k$ squares at the other indices, and apply the theorem
+with $\mu=1.508$ and $c=0$. The bound on $\mu$ matters for small sets.
+A singleton with $\mu=k$ satisfies the product constraint but the
+required distance would then have to exceed $1/2$.
+
+\begin{theorem}[Uniform gap]\label{th:uniform}
+For $|V|=k\ge2$, with zero phases,
+\[
+ P(x)>x^2\left(\frac{1}{4000000}-\frac{x-1}{2}\right)
+                           \qquad(1\le x\le2).
+\]
+In particular $P(1)>1/4000000$ and $2k\,\ML(V)>1+5\cdot10^{-7}$,
+by taking $x=1$ and $x=1+5\cdot10^{-7}$ respectively.
+\end{theorem}
+
+\begin{theorem}[Cubic gaps, conditional on \pinP]\label{th:cubic}
+Suppose $|V|=k$, $V\in G_3$ and
+\[
+     k\ge k_3:=2^{2^{26(18+15\cdot2^{36})}}.
+\]
+Here $k_3<2^{2^{2^{45}}}$. Under the rational input from \pinP,
+for all $c\in\R^V$ we have $P_{V,c}(13/6)>1/1000$.
+\end{theorem}
+\begin{theorem}[Quartic gaps, conditional on \pinP\ and \pinO]\label{th:quartic}
+Suppose $|V|=k$, $V\in G_4$ and \mbox{$k\ge2^{500000}$}. Under the same
+input from \pinP\ and the $X$ input from \pinO, for all $c\in\R^V$
+we have $P_{V,c}(13/6)>1/1000$.
+\end{theorem}
+
+Since $\ord_p(v^h)=h\ord_p v$, these conclusions apply to cubes and,
+respectively, to powers of any one fixed degree $h\ge4$. At zero phases
+they give $\ML(V)>13/(12k)>1/k$ and hence both the lonely runner threshold and the high alternative of the amended spectrum,
+independently of smaller dimensions. The thresholds are sufficient bounds. We leave open the full lonely runner conjecture, including its
+restriction to all sets of squares.
+
+\subsection{Relation to previous work}
+For $k\ge2$, Hu and Jing \cite{HJ} prove $2k\,\ML(V)>1+c$ with
+an absolute $c>0$. They combine a refinement of the large-gcd
+argument of Green and Walker \cite{GW} with a physical-space estimate
+on interval multiplicities. We use both viewpoints. We prove the
+weighted estimates needed here and give an explicit constant and a
+measure bound in Theorem~\ref{th:uniform}.
+
+Beck and Everett \cite{BE} locate any counterexample or tight instance
+on an integral hyperplane with a nonzero normal of $\ell^1$ norm
+at most $2k+3$. Pezzullo \cite{Pezz} bounds the sum
+of subset gcds for a normalized counterexample of minimal size.
+Our power-speed argument counts all relations of support three up to
+a specified coefficient bound, without minimality.
+
+For sufficiently large $k$, the lonely runner conjecture holds for
+speeds at most $(2+\eps)k$ for an absolute $\eps>0$, by results
+of Peng \cite{Peng} and of Dumitru and Nacu \cite{DN}. We allow unbounded maximum speed. In fact for $|V_k|=k$,
+\eqref{eq:A} excludes each fixed linear bound on the maximum along
+any infinite subsequence. Capco \cite{Capco} studies averages of
+intersection counts on rational grids of prescribed denominator over
+choices of unit speeds. Here the speed set is fixed before taking the
+measure in $t$.
+
+The phase restrictions are important. Blanco, Criado and Santos
+\cite{BCS} give counterexamples to the unrestricted shifted conjecture.
+Poliakova \cite{Pol} and Fang \cite{Fang} give quantitative constructions.
+Theorems~\ref{th:cubic} and~\ref{th:quartic} allow every phase assignment
+on their respective classes of speeds.
+
+There is also a substantial literature on fixed numbers of runners.
+Counting the stationary runner, Rosenfeld \cite{Ro8,Ro9} treats eight
+and nine, Trakulthongchai \cite{Tr} nine and ten, Sungkawichai and
+Trakulthongchai \cite{ST} eleven through thirteen, and Allikvere
+\cite{Al} fourteen and fifteen. Allikvere's record \cite{Al16}
+addresses sixteen. Toner \cite{To} reduces seventeen to sixteen.
+Silver's records \cite{Si18,Si19} announce finite computations through
+eighteen and then nineteen. We cite those records for context and
+have not audited their computation certificates. All four proofs here
+are independent of fixed-dimension computations.
+
+\clearpage
+\part{Intervals and ratios}
+
+\section{A covering inequality}\label{sec:handoff}
+For $0<\lambda<k$ consider all closed intervals about
+$(n+c_v)/v$, $n\in\Z$, of length $\ell_v=\lambda/(kv)$. Choose $h>0$
+and put
+\[
+ H_0=\lambda h/k,\qquad t_v=\min(1,hv),\qquad
+ m_v=\min(\ell_v,H_0)=\ell_v t_v.
+\]
+The concentric interval of length $\ell_v-m_v$, omitted if this is zero,
+is the \emph{core}. Let $p(\lambda)$ be the measure of the union of
+the cores in a turn. For a first interval ending at $r$ and a second
+starting at $s$, of speeds $v,w$, count a transition at $t$ when
+\begin{equation}\label{eq:transition}
+ 0\le r-s<\min(\ell_v,\ell_w),\qquad
+              r\le t+m_v/2,\qquad s\ge t-m_w/2 .
+\end{equation}
+Let $T(t,\lambda)$ count all such ordered pairs. The first condition
+excludes containment. We can always work on the line and count per
+period, including intervals crossing the cut. There are finitely many
+relevant labels on any bounded time interval.
+
+\begin{lemma}\label{le:exposure}
+For $0<l<u\le k$ and $\beta\ge2$,
+\begin{equation}\label{eq:cover}
+ \int_l^u\frac{1-p(\lambda)}{\lambda^\beta}\dd\lambda
+ \le \frac{P_{V,c}(l)}{l^{\beta-1}}+
+       \int_l^u\frac{\PP_t(T(t,\lambda)>0)}{\lambda^\beta}\dd\lambda .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Outside all cores, a covered point $t$ is in an inclusion-maximal
+interval. Suppose one such interval has center at most $t$. Choose
+the one with greatest right endpoint $r$ among these, so $r\le t+m_v/2$.
+If another interval extends past $r$ and contains $r$, extend it to a
+maximal one. Its left endpoint $s$ is strictly to the right of the
+first left endpoint. Its center is greater than $t$, since otherwise
+it contains $t$ and contradicts maximality of $r$. Thus $s\ge t-m_w/2$,
+also when $s>t$. We have \eqref{eq:transition}. If none extends past
+$r$, charge the inner strip of length $m_v/2$ at that exposed end.
+If the chosen maximal interval has center to the right and there is
+no such center to the left, use the reflected construction. We can
+discard endpoints in the time variable.
+
+Let $D(t)=\min_v2k\|vt-c_v\|$, taking $+\infty$ for the empty set.
+An exposed end at $x$ has $\lambda=D(x)$. Its charge is at most
+$\lambda/(2kv)$, and $|\dd x|=\dd\lambda/(2kv)$ along its trajectory.
+At a shared right end, only the slowest interval reaching that end is
+maximal. If the left end of an interval is there too, the right end is
+not exposed. The same rule holds on reflection. Hence a given $x$
+modulo one is charged by at most one trajectory, even before discarding
+ties on a null set. Using this change of variables on the finitely many
+affine pieces, the uncovered time and the strip charges together cost
+at most
+\[
+ \int_l^u \ind_{y<D(x)} y^{-\beta}\dd y
+       +\ind_{l<D(x)<u}D(x)^{1-\beta}
+ \ \le\ \ind_{D(x)>l} l^{1-\beta}
+\]
+per $x$. Indeed when $l<D(x)<u$ the first term equals
+$(l^{1-\beta}-D(x)^{1-\beta})/(\beta-1)$, and in the other cases
+there is no second term. All sets used here are finite unions of
+pieces cut out by affine inequalities. Integrating over $x$ proves
+the claim, also for $u=k$ by the open integration range.
+\end{proof}
+
+\subsection{The label sum}
+For $v\ne w$ put $g=(v,w)$, $a=v/g$, $b=w/g$. Write
+\[
+ H(v,w)=\max(a,b),\quad A=\frac{a+b}{2k},\quad B=\frac{|a-b|}{2k},
+ \quad C=A-\frac{bt_v+at_w}{2k},\quad F=\max(B,C).
+\]
+Here and below pair-specific letters are local to the calculation.
+A positive center difference, multiplied by $abg$, has the form
+$z\in\theta+\Z$, $\theta=ac_w-bc_v$. For each such $z$ the label equation
+$an'-bn=z-\theta$ has a solution by coprimality, unique up to adding
+$j(a,b)$ to $(n,n')$. The corresponding centers move
+together by $j/g$. No transition occurs within one speed.
+Since $abg(r-s)=\lambda A-z$, the interval of possible $t$ in
+\eqref{eq:transition} has length $(z-\lambda C)_+/(abg)$ when
+$\lambda B<z\le\lambda A$. Counting $g$ translates gives
+\begin{equation}\label{eq:label}
+ T_{vw}(\lambda)=\frac{1}{ab}
+        \sum_{\substack{z\in\theta+\Z\\\lambda F<z\le\lambda A}}
+                                      (z-\lambda C),
+ \qquad \E_t T(t,\lambda)=\sum_{v\ne w}T_{vw}(\lambda).
+\end{equation}
+The continuous comparison has the exact value
+\begin{equation}\label{eq:area}
+             \frac{1}{ab}\int_F^A(y-C)\dd y=\frac{t_vt_w}{2k^2}.
+\end{equation}
+Indeed, for two unsaturated speeds ($hv,hw<1$), $bt_v=at_w$,
+$C\ge B$ and $A-C=at_w/k$. With only $v$ unsaturated,
+$w>v$, $bt_v\ge a$, $F=B$ and $A-B=a/k$. Substitution gives
+\eqref{eq:area} in either case. Interchange $v,w$ for the other mixed
+case. For two saturated speeds use $C=0$ and $A^2-B^2=ab/k^2$.
+
+For later use change variables $y=z/\lambda$ in each positive summand.
+For $0<l<u\le k$ this gives
+\begin{equation}\label{eq:harm}
+ \int_l^u T_{vw}(\lambda)\frac{\dd\lambda}{\lambda^3}
+    =\frac{1}{ab}\int_F^A(y-C)
+             \sum_{\substack{z\in\theta+\Z\\ly<z<uy}}\frac{1}{z}\dd y.
+\end{equation}
+Here $B>0$. Endpoints in the inner sum have no effect on the integral.
+
+\begin{lemma}\label{le:shortcover}
+Suppose $|V|\le k$ and
+\begin{equation}\label{eq:S}
+ \#\{(v,w)\in V^2:H(v,w)\le C_0 k\}=o(k^2)
+                        \quad\text{for every fixed }C_0\ge1 ,
+\end{equation}
+where $H(v,v)=1$. Under the phase and width restrictions in
+Theorem~\ref{th:sparse}, suppose $0.9\le\mu\le M$ and put
+$q=\mu\sum_v t_v/k$. For each fixed $0<e\le 1/10$,
+\[
+       P_{V,c}(\mu)\ge e\left(1-p(\mu)-q^2/2-4e\right)-o(1)
+\]
+uniformly in the choice of $h$.
+\end{lemma}
+\begin{proof}
+In \eqref{eq:harm} use $l=\mu$, $u=\mu(1+e)$. The inner sum is at
+most $\log(1+e)+2/(\mu y)$ by interval counting and monotonicity.
+If $uA<1/D$ the sum vanishes. Otherwise $1/(\mu A)\le(1+e)D$.
+Since $\int_F^A(y-C)/y\dd y\le(8/A)\int_F^A(y-C)\dd y$
+(split according as $F\ge A/2$ or not), the total excess over
+the logarithmic terms is $o(1)$. To see the integral bound in the
+second case, the numerator is at most $A$ while the integral in the
+denominator is at least $(A-F)^2/2\ge A^2/8$.
+Now use \eqref{eq:area} to bound the error on one pair by
+$8/(\mu A k^2)$. Use \eqref{eq:S}
+for $H\le C_0k$ and bound the rest by $O(1/C_0)$, then let $C_0$
+increase. The logarithmic terms total at most $e q^2/(2\mu^2)$.
+Core growth costs at most $e\mu |V|/k\le1.508e$ by summing the increases
+of individual lengths. In \eqref{eq:cover} with $\beta=3$ multiply by
+$\mu^2$. The left side is at least
+$(e-2e^2)(1-p(\mu))-1.508e^2$ since
+$e-2e^2\le(1-(1+e)^{-2})/2\le e$. This proves the lemma.
+\end{proof}
+
+\section{A pair estimate with an inverse statement}\label{sec:graph}
+
+We need both a bound for pairs of nearly equal reduced coordinates
+and a description of the case when many pairs have small height.
+A single optimization on a bipartite graph gives both estimates.
+
+Let the two vertex sets consist of at most $n$ distinct positive integers
+each. An edge $ij$ has ratio $v_i/w_j=a/b$ in lowest terms. We allow
+any subset of the possible edges. Multiplying all vertices by a common denominator permits
+positive rational vertices as well. Define
+\[
+ b_p=\begin{cases}(1-16/(p-1))_+ & p\le512,\\1&p>512,\end{cases}
+ \qquad B_0(a)=\prod_{p\mid a} b_p.
+\]
+
+\begin{proposition}\label{pr:graph}
+For $A_0,D_0'>0$, if $a\le A_0$ and $b\le D_0'$ on the edges, then
+\begin{equation}\label{eq:rect}
+             |E|\le 2^{22} n^{3/2}(A_0D_0')^{1/4}.
+\end{equation}
+For $K\ge1$, $0<\eps<1$, if both $a,b\in[(1-\eps)K,K]$, then
+\begin{equation}\label{eq:narrow}
+ \sum_E B_0(a)B_0(b)
+   \le \frac{n^{3/2}\sqrt K}{.72}
+    \sqrt{\frac{\max\{(1+\eps)K^{-1/9},\,\eps+1/K\}}{1-\eps}} .
+\end{equation}
+Finally, fix $C_0,\delta>0$. If $A_0=D_0'=C_0 n$ and
+$|E|\ge\delta n^2$, then $\gg_{C_0,\delta} n$ vertices on the
+right have the form $f a'/b'$ in lowest relative terms for one common
+center $f$, with $a'\le U$, $b'\le V'$ and $UV'\ll_{C_0,\delta} n$.
+For integer vertices $f$ may be taken integral.
+\end{proposition}
+
+\subsection{Optimizing a projection}
+Discard edges of zero weight. For \eqref{eq:rect} take all weights one,
+and for \eqref{eq:narrow} take $B_0(a)B_0(b)$. Use $\sigma=2/9$.
+One may select any unprocessed prime dividing a vertex, restrict to a
+single valuation layer $i$ on the left and $j$ on the right, and divide
+the two vertex sets by $p^i,p^j$, respectively. The rectangle bounds
+$A,D$, initially $A_0,D_0'$, are divided by
+$p^{(i-j)_+},p^{(j-i)_+}$. Relative widths persist. Weights are recomputed
+after this operation. Include all primes up to 512 in the finite set
+of available primes, even if absent at the start.
+
+On each state let $x,y$ be probability vectors on the vertices and put
+\[
+ M=\sum_{uv\in E} b_{uv}(x_u y_v)^{3/4}.
+\]
+For the full rectangle only, use multipliers
+$c_p>\sqrt{1+2/(p^{4/9}-1)}$ for processed $p\le512$, with product
+less than $2^{20}$ as verified below. All other multipliers are one.
+Maximize $M(AD)^{-\sigma}$ times the product of the multipliers over
+all states and probability vectors. A positive maximum exists by
+finiteness and compactness if there was a positive edge. Constant
+initial weights on vertices, each at least $1/n$, yield
+\begin{equation}\label{eq:graph-start}
+  \sum_{E_{\rm initial}} b_{uv}
+  \le n^{3/2}\big(A_0D_0'/(AD)\big)^\sigma M
+                 \prod_{\rm processed} c_p .
+\end{equation}
+
+Normalize the summands of $M$ to a probability on edges. The marginals
+are $x,y$. Indeed, with the other side fixed we maximize
+$\sum d_u x_u^{3/4}$, attained precisely at $x_u=d_u^4/\sum d_i^4$
+by H\"older. In particular $d_u x_u^{3/4}=M x_u$. For any sets $I,J$
+of vertices, reweighting on those sets bounds their joint mass by
+$(x(I)y(J))^{3/4}$. For an unprocessed prime write $\alpha,\beta$
+for the distributions of its exponents. Projecting two specific layers
+and using maximality gives the stronger off-diagonal bound
+\begin{equation}\label{eq:layer}
+ \mu_{ij}\le b_p p^{-\sigma|i-j|}(\alpha_i\beta_j)^{3/4}\quad(i\ne j)
+\end{equation}
+in the narrow problem. Here $\mu_{ij}$ is their joint mass. The factor
+$b_p$ is removed by projection. For the full problem replace $b_p$ by
+one and divide the bound, even on the diagonal, by $c_p$ for $p\le512$.
+Such a prime must have been processed. Otherwise, setting
+$K_{ij}=p^{-\sigma|i-j|}$, Cauchy--Schwarz gives
+\[
+ c_p^2\le\left(\sum_{ij}K_{ij}(\alpha_i\beta_j)^{3/4}\right)^2
+ \le\sum_{ij}K_{ij}^2\sqrt{\alpha_i\beta_j}
+ \le 1+\frac2{p^{4/9}-1}.
+\]
+The last step uses $2\sqrt{\alpha_i\beta_j}\le\alpha_i+\beta_j$ and
+the geometric series.
+
+\subsection{Removing two tails}
+At each remaining prime take a median of $(\alpha+\beta)/2$ in its
+support. On either strict side of the median let $X,Y$ be the two
+masses, interchanging sides of the bipartite graph so that $X\ge Y$.
+Then $Y\le1/2$. The mass with both endpoints in this tail is at most
+$(XY)^{3/4}$. The mass crossing from this tail to the complement is at
+most $d_p(X(1-Y))^{3/4}$ with
+\[
+                 d_p=\frac{b_p p^{-\sigma}}{\sqrt{1-p^{-4\sigma}}}.
+\]
+Indeed across a cut the geometric kernel factors into a leading
+$p^{-\sigma}$ and two one-sided geometric sequences, each with $\ell^4$
+norm $(1-p^{-4\sigma})^{-1/4}$. Apply H\"older twice in
+\eqref{eq:layer}. Summing the two contributions gives
+\[
+          X\le \big(Y^{3/4}+d_p(1-Y)^{3/4}\big)^4.
+\]
+The right side increases on $0\le Y\le 1/2$ by differentiation.
+At $1/2$ it is at most $1.4^4/8<1/2$, since $d_p<.4$ as certified
+below. Consequently $X\le1/2$ and substitution of $X$
+for $Y$ gives
+\begin{equation}\label{eq:tail}
+                 F(\sqrt X)\le d_p^4,\qquad
+             F(t)=t^2(1-t)/(1+t)^3 .
+\end{equation}
+This includes $X=0$. The derivative has sign $1-2t$ for $t>0$.
+
+We give reproducible rational bounds. For each prime $p\le512$, set
+$v_p$ to the least multiple of $10^{-8}$ at least $p^{-4/9}$,
+$z_p=b_p^4 v_p^2/(1-v_p^2)^2$, and choose the first multiple
+$t_p$ of $10^{-6}$ in $[0,.13]$ with $F(t_p)>z_p$.
+Use $c_p=10^{-4}(1+\lceil10^4\sqrt{(1+v_p)/(1-v_p)}\rceil)$.
+The checks, all on 97 primes, are
+\begin{equation}\label{eq:primechecks}
+ \max z_p<F(.71),\quad 2\sum t_p^3<.14,\quad
+ \prod c_p<2^{20},\quad\prod (1-1/p)^{-1}<45/4.
+\end{equation}
+In particular $d_p^4\le z_p<F(t_p)\le F(.13)<.4^4$ for $p\le512$.
+By \eqref{eq:tail}, $\sqrt X\le1/\sqrt2<.71$ and the monotonicity
+on either side of the maximum of $F$ give $\sqrt X<t_p$.
+For $p>512$, $p^{-2/9}<1/4$ gives
+$d_p^4\le256/255^2<\min(F(.073),F(.71))$. Thus $\sqrt X<.073$ by
+\eqref{eq:tail}, and
+\[
+ X\le (256/255)^2\frac{1.073^3}{.927}p^{-8/9},
+ \qquad 2X^{3/2}\le3.12p^{-4/3}.
+\]
+To sum, factor the integers uniquely into their parts supported on
+primes up to 512 and their parts coprime to those primes. The latter
+parts include 1 and each larger prime. It follows that
+\[
+ \sum_{p>512}p^{-4/3}
+ \le\left(\sum_{n\le64} n^{-4/3}+\frac34\right)
+         \prod_{p\le512}(1-p^{-4/3})-1<.0447 .
+\]
+Here the tail integral from 64 gives $3/4$. For the last check round
+the powers in the sum up and those in the product down to multiples
+of $10^{-8}$. In particular the first parenthesis is at most
+$360288439/10^8$ with these roundings. These instructions and \eqref{eq:primechecks} involve only
+integer powers, comparisons, products and sums. For example, $v_p$
+is checked by raising to the ninth power, and $t_p$ can be found by
+bisection. Deleting all edges whose endpoints lie in the same strict
+tail for any such prime loses at most $.14+3.12\cdot.0447<.28$ in
+edge probability, with both tails included.
+
+\subsection{Counting the retained edges}
+Divide each vertex by the product of the median powers in this last
+state, writing the new quotients as $a_i/b_i$ and $a_j/b_j$. Every
+retained edge has reduced coordinates $a_i b_j,b_i a_j$: neither two
+numerators nor two denominators have a common prime. In terms of the
+original vertices the two centers also include the powers divided out
+on the corresponding side in the projection steps. Thus both centers
+are integers for integral input. Write $M_0\ge .72M$ for the retained
+weight. Cauchy--Schwarz gives
+\[
+           M_0^2\le\left(\sum_{ij}x_i y_j\right)
+                         \sum_{ij}\sqrt{x_i y_j}
+                 \le \sum_{ij}\sqrt{x_i y_j},
+\]
+where the sums are over retained edges. In the full rectangle set
+$w_i=(a_i b_i)^{-1/2}$, and similarly on the right. Since $a_j\le D/b_i$
+and $b_j\le A/a_i$, the sum of $w_j$ over neighbors is at most
+$4\sqrt{AD}\,w_i$ by $\sum_{r\le z}r^{-1/2}\le2\sqrt z$.
+The reverse bound holds as well. Apply Cauchy to
+$\sqrt{x_i w_j/w_i}\sqrt{y_j w_i/w_j}$. Hence $M_0\le2(AD)^{1/4}$,
+proving \eqref{eq:rect} via \eqref{eq:graph-start}, even with the
+additional factor $(AD/(A_0D_0'))^{1/36}$ on its right.
+
+For the narrow rectangle,
+$\deg(i)\le(1+\eps A/a_i)(1+\eps D/b_i)$, with the interchanged bound
+on the other side. On an edge,
+\[
+ (1+\eps A/a_i)(1+\eps A/b_j)
+ \le(1+\eps A)(1+\eps A/(a_i b_j))\le(1+\eps A)/(1-\eps).
+\]
+The first step is $(a_i-1)(b_j-1)\ge0$. Consequently
+$\deg(i)\deg(j)\le(1+\eps A)(1+\eps D)/(1-\eps)^2$. The sum on edges
+of $\sqrt{x_i/\deg(i)}\sqrt{y_j/\deg(j)}$ is at most one. Take the
+fourth root of the degree product bound for $M_0$ and insert into
+\eqref{eq:graph-start}. The function $(1+\eps z)^{1/4}z^{-\sigma}$
+on $[1,K]$ has maximum at an endpoint, by the sign of its derivative.
+Thus the fourth-root factor from each side, including the loss
+on that side in \eqref{eq:graph-start}, is at most
+\[
+ \max\{K^\sigma(1+\eps)^{1/4},(1+\eps K)^{1/4}\}
+    =K^{1/4}\max\{(1+\eps)K^{-1/9},\eps+1/K\}^{1/4}.
+\]
+Combining the two bounds proves \eqref{eq:narrow}.
+
+Finally in the density assertion $A_0D_0'/(AD)$ is bounded in terms of
+$C_0,\delta$ by the extra factor in \eqref{eq:rect}.
+By \eqref{eq:graph-start}, $M_0\gg\sqrt n$. H\"older bounds $M_0$ by
+the fourth root of the retained edge count. Thus $\gg n^2$ edges
+survive. Discard vertices of degree less than $\gamma n$ successively
+for a sufficiently small fixed $\gamma>0$, losing at most $2\gamma n^2$
+edges. The remaining vertices have $a_i b_i\ll n$ by the degree bound
+$AD/(a_i b_i)$. Some remaining edge has both reduced coordinates
+$\gg n$ by applying \eqref{eq:rect} to two thinner upper rectangles in
+the last state. At its left endpoint $a_i b_i\gg n$ too, by multiplying
+these coordinates and using the bound on $a_j b_j$. Take all its
+neighbors. They lie in the required box with $U=D/b_i$, $V'=A/a_i$.
+This proves Proposition~\ref{pr:graph}.
+
+\clearpage
+\part{Two unconditional estimates}
+
+\section{Sieve at the first positive label}\label{sec:uniform}
+Take $|V|=k\ge2$, zero phases and $h$ with $\sum t_v=k/2$, possible
+by continuity. The notation for a pair is that of Section~\ref{sec:handoff}.
+Give $[F,A]$ density proportional to $y-C$ and set
+\[
+ d_{vw}=\PP(y<1/2)+\tfrac12\PP(1<y<3/2)+\tfrac16\PP(y>3/2).
+\]
+Put $d_{vv}=1$ and define
+\[
+ p_D=\frac{\sum t_v^2}{2k^2},\quad
+ p_H=\frac{\sum_{v\ne w}t_v t_w d_{vw}}{2k^2},\quad
+ p_T=\int_1^2\E_t\!\left[(T(t,\lambda)-1)_+\right]\frac{\dd\lambda}{\lambda^3},
+ \]\[
+ q=p_D+p_H,\quad p=q+p_T .
+\]
+We claim that
+\begin{equation}\label{eq:bp}
+ \frac1{8k}\le p_D\le q\le p\le
+          \frac{P(x)}{x^2}+\frac18-\frac12(1/x-1/2)^2
+                      \qquad(1\le x\le2).
+\end{equation}
+The first inequality is Cauchy's. In Lemma~\ref{le:exposure} use
+$[x,2]$, $\beta=3$ and $p(\lambda)\le\lambda/2$. Enlarge the integral
+of the transition \emph{union} to $[1,2]$. Replacing it there by the
+expected number costs exactly $p_T$. In \eqref{eq:harm} the harmonic
+sum is zero below $1/2$, at most one up to 1, and $1/2$ on $(1,3/2)$.
+Above $3/2$ it is at most $5/6$, since for $j-1<y<j$ it is bounded
+by $\sum_{i=j}^{2j-1}1/i$, decreasing for $j\ge2$ by subtraction.
+It follows from \eqref{eq:area} and $\sum t_v=k/2$ that the integral
+of the expected number is at most $1/8-q$. The left side of the
+covering inequality is at least $(1/x-1/2)^2/2$ by integration of
+$(1-\lambda/2)/\lambda^3$. This proves \eqref{eq:bp}, including $x=2$
+by using the nonnegative union integral alone.
+
+\begin{lemma}\label{le:sieve}
+Write $\mathcal U=\{v:t_v<1\}$. For $0<\eta\le1/12$,
+\begin{equation}\label{eq:sieve}
+ \frac{1-\eta/2}{16 k^2}
+ \sum_{\substack{v\in\mathcal U\\w\ne v}}t_v t_w (1-B_0(a))
+ \le \frac{\eta}{8}+2p_D+\frac{17 p_H}{16\eta}
+                           +\frac{45p_T}{4\eta}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $v\in\mathcal U$, $\Delta=A-F=at_w/k$. Indeed for $w\in\mathcal U$
+we have $F=C$ and $bt_v=at_w$. Otherwise $w>v$ and $F=B$.
+For $y=1/\lambda\in(1/2,1)$ the label $z=1$ occurs at first center
+$n/v$ exactly when $bn\equiv-1\bmod a$ and $F<y<A$, ignoring null
+endpoints. The second center is then determined. Its transition starts,
+as an interval of observation times $t$, at
+$n/v+(\ell_v-H_0)/2$. Its length divided by $H_0$, with $r=(y-F)/\Delta$,
+is
+\[
+   \frac{y-C}{abgh}=
+   \begin{cases} r & hw<1,\\
+       1/2+(r-1/2)/(hw)&hw\ge1 .
+   \end{cases}
+\]
+Truncating at length $\eta H_0$ therefore leaves at least $\eta H_0 j_{vw}(y)$,
+where
+\[
+ j_{vw}(y)=\ind_{F<y<A}\min(1,r/\eta),\qquad
+       \psi_{vw}=\Delta^{-1}\int_{1/2}^1 j_{vw}(y)\dd y .
+\]
+All such truncated segments for fixed $v,n$ start at the same point.
+Their union has length at most $\eta H_0$.
+Put
+\[
+             N=\sum_{w\ne v} j_{vw}(y)\ind_{bn\equiv-1\bmod a}.
+\]
+The integrated excess of this group is at least
+$\eta H_0(N-1)_+$, by subtracting the union length from the total
+length and using nonnegativity. Excess is superadditive on
+nonnegative counts, as $(x-1)_++(y-1)_+\le(x+y-1)_+$ for $x,y\ge0$.
+Sum over $n\bmod v$, using $v H_0=\lambda t_v/k$ and
+$|\dd y|=\dd\lambda/\lambda^2$. We get
+\begin{equation}\label{eq:group}
+  \eta \sum_{\mathcal U}\frac{t_v}{k}\int_{1/2}^1
+                    \E_{n\bmod v}(N-1)_+\dd y\le p_T.
+\end{equation}
+
+Condition $n$ to avoid divisibility by all primes up to 512 dividing $v$.
+By the Chinese remainder theorem this event has probability at least
+$4/45$ by \eqref{eq:primechecks}. A specified unit residue modulo $a$
+now has probability $R(a)/a$ for
+$R(a)=\prod_{p\mid a,\ p\le512}(1-1/p)^{-1}$, since all restrictions
+outside $a$ are independent and the others automatic. Thus by
+$N\le1+(N-1)_+$ and $\Delta/a=t_w/k$,
+\[
+ \sum_{\substack{v\in\mathcal U\\w\ne v}}\frac{t_vt_w}{k^2}R(a)\psi_{vw}
+    \le \frac1{2k}\sum_{\mathcal U}t_v+\frac{45p_T}{4\eta}.
+\]
+We may replace $R(a)$ on the left by $1+(1-B_0(a))/16$ because
+$1-B_0(a)\le16\sum_{p\mid a,\ p\le512}(p-1)^{-1}$.
+For the lower and upper missing length fractions $\zeta,\xi$ of
+$[F,A]$ outside $[1/2,1]$, the affine density gives
+$d_{vw}\ge\zeta^2+\xi/6$. Indeed it is a mixture of uniform and
+linearly increasing density from zero. Hence
+\[
+ \psi_{vw}\ge1-\eta/2-\zeta^2/(2\eta)-\xi
+              \ge1-\eta/2-d_{vw}/(2\eta).
+\]
+The baseline weight is $\sum_{\mathcal U}t_v/(2k)-\sum_{\mathcal U}t_v^2/k^2$.
+Using $\sum_{\mathcal U}t_v\le k/2$ proves \eqref{eq:sieve}.
+Here the coefficient $17/16$ pays for the largest retained multiplier
+in the error term $d_{vw}/(2\eta)$.
+
+One can also go directly from the exposure bound to the sieved bound,
+without a separate integral for $p_T$. In each group replace $(N-1)_+$
+by the smaller quantity
+\[
+  \tfrac4{45}R(v)\ind_{\text{allowed }n}(N-1).
+\]
+The coefficient lies in $[0,1]$ and has mean $4/45$. This gives
+the same inequalities with $p_T$ replaced by the right side of
+\eqref{eq:bp} minus $q$. This is the version used for verification.
+\end{proof}
+
+\subsection{Concentration at the median width}
+Set $U=\{v:1/2<t_v<1\}$, $L=\{v:t_v=1\}$,
+$Z=k^{-1}\sum_U(t_v-1/2)$ and $m=|L|/k$.
+Let $q_U,q_L$ be the contributions to $q$ from $U^2,L^2$,
+including the diagonal.
+\begin{lemma}\label{le:color}
+For every integer $j\ge1$,
+\[
+ Z^2\le3q_U,\qquad
+ \frac{m^2}{j+1}\le\frac{64}{5}q_L+
+          2^{23}\sqrt3\,m^{3/2}2^{-j/4}\ind_{3k\ge2^j}.
+\]
+\end{lemma}
+\begin{proof}
+Every pair with $A\ge3/2$ has $d_{vw}\ge1/6$. For $F<1$ use
+$\int_F^1(y-C)\dd y\le2\int_1^{3/2}(y-C)\dd y$ by monotonicity.
+For distinct elements of $U$ set $X=t_v$, $Y=t_w$, $s=2XY/(X+Y)$,
+$J=1-1/(2s)$ and $e=(1-1/A)_+$. We have $F=C=A(1-s)$.
+The fraction of the length below $1/2$, when the interval meets
+$1/2$, is $1-(1-1/(2A))/s\ge J-e$, since $s\ge1/2$. Clipping the
+fraction at zero and one leaves a lower bound $(J-e)_+$, as
+$J\le1/2$. The length fraction above 1 is at least $e$, hence so is
+the upper mass by monotonicity. If $A\le3/2$ we obtain
+\[
+              d_{vw}\ge(J-e)_+^2+e/2\ge 3J^2/4.
+\]
+Indeed, writing $z=(J-e)_+$, we have $0\le J\le1/2$ and
+$z+e\ge J$. Hence $z^2+e/2\ge z^2+J(J-z)=(z-J/2)^2+3J^2/4$.
+Together with the case $A\ge3/2$ this yields
+$XYd_{vw}\ge(2/3)XYJ^2\ge(2/3)(X-1/2)(Y-1/2)$ by arithmetic-geometric
+mean. The diagonal also satisfies this, proving the first claim.
+
+For two saturated speeds of ratio in $[1/2,2]$, $F=B\le A/3$, $C=0$.
+For $1/2<A\le3/2$ the loss equals
+\[
+          \frac{1/4-B^2+(A^2-1)_+/2}{A^2-B^2}.
+\]
+It is nonincreasing in $B^2$, and with $B=A/3$ it is minimized at
+$A=1$, with value $5/32$. The same lower bound holds if $A\le1/2$
+or $A\ge3/2$. Color $L$ by $\lfloor\log_2 v\rfloor$ modulo $j+1$.
+At least $m^2k^2/(j+1)$ pairs have equal color. If their exponents are
+equal we have just counted them. Otherwise the larger speed exceeds
+$2^j$ times the smaller. Unless $A\ge3/2$, in one of the two orientations
+the reduced numerator and denominator are bounded by $3k$ and
+$3k\,2^{-j}$. Apply \eqref{eq:rect} with $n=mk$ or use emptiness
+when $3k<2^j$. This proves the second bound.
+\end{proof}
+
+\subsection{Numerical separation}\label{sec:numerical}
+Suppose $p\le\delta=1/4000000$. Put $\omega=10^{-10}$ and choose
+parameters as follows. The letters $a,b$ here are width tolerances.
+\[
+\begin{array}{c|rrrr}
+ &j&a&b&c\\ \hline
+ k<2^{28}&30&.032&.015&.017\\
+ k\ge2^{28}&232&.040&.009&.013
+\end{array}
+\]
+The error in Lemma~\ref{le:color} is at most $64\omega/5$
+in either case. Put $d=1/2-a$, $S=\{v:d\le t_v\le1/2+b\}$,
+$s=|S|/k$. The negative deviations from $1/2$ sum to $k(Z+m/2)$.
+The positive deviations on unsaturated speeds sum to $kZ$.
+Hence $1-s\le(1/a+1/b)Z+(1+1/(2a))m$ and
+\begin{equation}\label{eq:s0}
+ s\ge1-\sqrt{J(q+\omega)},\qquad
+ J=3(1/a+1/b)^2+\frac{64(j+1)}5(1+1/(2a))^2.
+\end{equation}
+
+Keep distinct pairs in $S^2$ with $d_{vw}\le c^2$, denoting the edge set
+by $E$. Missing pairs including the diagonal cost at most
+$F_0k^2$, where $F_0=q(2/(dc)^2+8)$. Indeed each missing distinct pair
+contributes at least $d^2c^2/(2k^2)$ to $q$, and $1/k\le8q$
+covers the diagonal by \eqref{eq:bp}.
+For $v/w=r/z$ reduced and $X=t_v,Y=t_w$, we have
+$A=(r+z)/(2k)$, $\Delta=2AXY/(X+Y)$, and $C=F=A-\Delta$.
+Put
+\[
+ T_0=\frac1{1-6c^2},\qquad H_1=T_0\frac{1+2b}{1-a+b},\quad K=H_1 k,
+ \qquad
+ \eps=1-\frac{(1-2cT_0(1/2+b))(1-2a)}{(1+4ab)H_1}.
+\]
+The upper tail gives $A\le T_0$ and the lower tail gives
+$C\ge1/2-c\Delta$. Since $\Delta\le T_0(1/2+b)$,
+\[
+ \frac{r}{k}=\frac{2AX}{X+Y}\le H_1,\qquad
+ \frac{r}{k}=\frac{2CX}{X+Y-2XY}\ge(1-\eps)H_1.
+\]
+For the first bound maximize at $X=1/2+b$, $Y=d$. In the second,
+$X/(X+Y-2XY)$ increases with $X$, and at $X=d$ decreases with $Y$.
+The same bounds hold for $z$. By \eqref{eq:sieve} applied in both
+directions, $1-B_0(r)B_0(z)\le(1-B_0(r))+(1-B_0(z))$ and
+$2\eta\le17/16$, the weight removed from $E$, divided by $k^2$, is
+at most
+\[
+ D_1=\frac{32}{(1-\eta/2)d^2}
+       \left(\frac\eta8+\frac{(45/4)(\delta-q)+(17/16)q}{\eta}\right).
+\]
+Adding back the weight by \eqref{eq:narrow} gives
+\begin{equation}\label{eq:close}
+ s^2\le D_1+F_0+\sqrt{B_2 s^3},\quad
+ B_2=\frac{H_1}{.72^2(1-\eps)}
+       \max\{(1+\eps)K^{-1/9},\,\eps+1/K\}.
+\end{equation}
+
+Here are all rounding instructions to verify the contradiction.
+For $i=0,\ldots,15$ set $l=i\delta/16$, $r=(i+1)\delta/16$.
+Use $q\in[l,r]$. Round to the first multiple of $10^{-6}$
+\emph{strictly above} a given real number by writing
+$U_6(y)=10^{-6}(1+\lfloor10^6 y\rfloor)$. Compute
+\[
+ s_0=1-U_6\big(\sqrt{J(r+\omega)}\big),\qquad
+ \eta=U_6\big(\sqrt{8((45/4)(\delta-l)+(17/16)l)}\big) .
+\]
+For example, $i=10$ gives $\eta=0.003126$ from the exact root
+$0.003125$. In $F_0$ substitute $r$ for $q$, in $D_1$ substitute $l$. In $B_2$
+replace $1/K$ by $z_0=8r/H_1$ in the first regime, by $2^{-28}$ in
+the second, and $K^{-1/9}$ by $U_6(z_0^{1/9})$.
+These are upper bounds by \eqref{eq:bp}. The resulting rational values
+satisfy in both rows
+\[
+ 0<\eta\le1/12,\quad 0<s_0,\quad
+       D_1+F_0<s_0^2,\qquad (s_0^2-D_1-F_0)^2>B_2s_0^3 .
+\]
+For a check on scale, upper bounds for $(D_1+F_0)/s_0^2+\sqrt{B_2/s_0}$
+over the sixteen tests are $.995$ and $.974$, respectively.
+All root comparisons can be made by raising nonnegative rationals
+to integer powers. Dividing \eqref{eq:close} by $s^2$ now contradicts
+$s\ge s_0$. Thus $p>\delta$. Since
+$1/8-(1/x-1/2)^2/2\le(x-1)/2$, \eqref{eq:bp} proves
+Theorem~\ref{th:uniform}, with strict positivity at $x=1+2\delta$.
+
+\section{Discarding subfamilies with small union}\label{sec:discard}
+
+Condition \eqref{eq:A} need not imply \eqref{eq:S} on the original
+speeds. For example, take $N=\lfloor\sqrt k\rfloor$, $f=N!$ and
+all $f a/b$ with $a,b\le N$ coprime and positive. There are at least
+$N^2/4$ speeds, since the fraction of noncoprime pairs is at most
+$\sum_{n\ge2}n^{-2}\le3/4$. Every pair has $H\le k$. Yet for any
+$d$ write $f/d=u/v$ in lowest terms. If $ua/(vb)$ is an integer
+at most $Ck$, then $b\mid u$ and $u\le CkN$. Indeed $v\mid a$ by coprimality, giving the stated bound on $u$.
+Thus the number of choices is at most $N$ times the number of divisors of $u$, which
+is $O_C(N(kN)^{1/4})=o(k)$ by the elementary divisor bound proved
+below. We will control such families by the measure of their union.
+
+\begin{lemma}\label{le:box}
+Suppose positive integers have representations $v=f a/b$, $f$ a
+positive integer, $(a,b)=1$, $a\le U$, $b\le V'$, $UV'\le Ck$.
+With $C,M,D$ fixed and $c_v\in D^{-1}\Z$, the union of their hits
+at radius $M/k$ has measure $o(1)$ as $V'\to\infty$, uniformly in $f$.
+\end{lemma}
+\begin{proof}
+Fix a finite set of primes with $J=\sum 1/p$ arbitrarily large.
+Such sets exist since $\sum_{n\le L}1/n\le\prod_{p\le L}(1-1/p)^{-1}$
+by unique factorization, and $-\log(1-1/p)\le2/p$.
+On a uniform integer modulo their product the number of these prime
+divisors has mean $J$ and variance at most $J$, by the Chinese remainder
+theorem. Thus all but $O(V'/J)$ integers $b\le V'$ have at least $J/2$
+of them for $V'$ sufficiently large, by splitting into full periods
+and a remainder. Fixing the prime set before taking this limit is
+essential.
+
+Fix $a$. A hit implies $\|Dvt\|\le DM/k$, so
+\[
+             |Dfa t-n|\le DM b/k,\qquad b\mid n
+\]
+for an integer $n$. We can average $t$ over any whole number of turns.
+Choose this number so $Dfa t$ runs over a whole number of periods of
+a common modulus divisible by all the $b$ and by the prime product.
+For any periodic condition on $n$, the mean count within distance
+$R$ of $Dfa t$ is $2R$ times its residue density, by summing translates
+of one interval. We use this even for $R$ exceeding one.
+
+Integers $n$ with at least $9J/8$ prime hits have density at most
+$64/J$. For them charge radius $DM V'/k$ just once. For each atypical
+$b$ charge the full density $1/b$ with radius $DM b/k$.
+Conditional on $b\mid n$ for a typical $b$, the primes dividing $b$
+are certain and the others remain independent with probabilities $1/p$.
+The conditional mean is at least $J+J/4$ since $1-1/p\ge1/2$, and
+the variance is at most $J$. Hence the remaining integers $n$ contribute
+at most $64/(Jb)$ in density for this $b$. All contributions sum
+to $O(DM V'/(kJ))$ for this numerator. Sum over $a$ and let $J$
+increase.
+\end{proof}
+
+For fixed $\epsilon>0$, delete any nonempty subfamily $Z$ whose union
+at radius $M/k$ has measure at most $\epsilon |Z|/k$, continuing until
+no such family remains. The deleted union costs at most $\epsilon$.
+The remaining sets satisfy \eqref{eq:S}. Indeed, failure along a
+subsequence gives by Proposition~\ref{pr:graph} a box with $\gg k$
+remaining speeds and $UV'\ll k$. Unbounded $V'$ on a further subsequence
+contradicts Lemma~\ref{le:box} and the stopping rule. For bounded
+$V'$ one denominator $b$ carries $\gg k$ speeds. Since $b\mid f$,
+these are in $(f/b)[1,U]$, contradicting \eqref{eq:A}. This argument
+uses no estimate on the number of deleted speeds.
+
+\section{The second moment at different centers}\label{sec:second}
+
+The next estimate has no dependence on the size of the common divisor
+of two speeds. This matters after retaining just one interval at each
+center. Put
+\[
+   \alpha=3/32,\qquad A_*(m)=\sum_{u\mid m}u^{-4/5}.
+\]
+We use the elementary bound $\tau(m)\ll_\eps m^\eps$ for the number
+of divisors. In the prime factorization use $r+1\le2^r$ for an
+exponent $r$ at a prime with $p^\eps\ge2$, and the finite supremum
+of $(r+1)p^{-\eps r}$ at each of the other primes.
+
+For a modulus $v$ allow weights $f$ on $\Z/v$ in $[0,1]$, invariant
+under multiplication by units with a representative $1\bmod D$.
+For $v=ag$, $w=bg$, $(a,b)=1$, $Q=abg$, define
+\[
+ R(z)=\frac1g\sum_{\substack{n\bmod v,\ m\bmod w\\am-bn=z\bmod Q}}
+                     f(n)h(m)
+\]
+with allowed weights on both moduli. The map to $\Z/Q$ is onto by
+B\'ezout, with fibers of size $g$. Hence $0\le R\le1$.
+Write $\bar f,\bar h$ for the means.
+
+\begin{lemma}\label{le:ram}
+For $W>0$ and $-W\le x\le y\le W$, the discrepancy
+\[
+ \left|\sum_{\substack{x<z\le y\\ z\in\Z,\ z\ne0}}R(z)
+                 -(y-x)\bar f\bar h\right|
+\]
+is at most $2W$, and also at most
+$2+O_D(W^{1-\alpha}(A_*(a)+A_*(b)))$.
+\end{lemma}
+\begin{proof}
+The first estimate follows since both terms are in $[0,2W]$.
+For the second estimate it suffices to bound the sums of
+$R(z)-\bar f\bar h$ on prefixes $1,\ldots,L$ with $L\le W$.
+Indeed negative labels exchange the two factors, and replacing
+a count of nonzero integers by length costs at most two.
+
+Use $e(t)=\exp(2\pi i t)$ and
+$\widehat f(j)=v^{-1}\sum_n f(n)e(jn/v)$. Summing a finite
+geometric series gives
+\[
+ R(z)-\bar f\bar h
+ =\sum_{j=1}^{Q-1}\widehat f(j)\overline{\widehat h(j)}e(jz/Q),
+ \qquad \sum_{j\bmod v}|\widehat f(j)|^2=v^{-1}\sum_n |f(n)|^2\le1.
+\]
+Fix $j$ in the first sum, of additive order $d=Q/(j,Q)>1$.
+We may replace its exponential by the mean of $e(ju z/Q)$ over
+\[
+ u=1+Dn,\qquad 0\le n<d,\qquad (u,d)=1.
+\]
+Indeed each such $u$ lifts modulo $d$ to a unit modulo $Q$ equal
+to 1 modulo $D$, by additionally imposing 1 at primes of $Q$
+absent from $dD$. For fixed $d,u$ this permutes all the order-$d$
+frequencies and preserves their coefficients. Thus the replacement
+gives equality after summation at each order.
+
+For a prefix of length $L$ we can remove complete periods of length
+$d$. Let $L'<d$ remain. Expand the unit condition by
+inclusion-exclusion over primes of $d$. A term imposing
+$q\mid1+Dn$, $q\mid d$, vanishes unless $(q,D)=1$. In that case
+the $d/q$ choices of $n$ form one progression of step $q$. The
+sum over it vanishes unless $d/q\mid Dz$, and otherwise has
+magnitude at most $d/q$. Since $1\le z\le L'$, at most $DL'q/d$
+such $z$ occur. The number of admissible $n$ in the original mean
+is
+\[
+ d\prod_{\substack{p\mid d\\p\nmid D}}(1-1/p)\ge d/\tau(d).
+\]
+The averaged exponential summed over our prefix is therefore bounded by
+\[
+   D\tau(d)^2\frac{\min(W,d)}d
+       \ll D W^{1-\alpha}d^{-9/10},
+\]
+using $\tau(d)^2\ll d^{1/200}$ and $1-\alpha-1/200>9/10$.
+
+Put $t=(d,b)$, $s=(d,a)$. Since $st\mid d$,
+\[
+ d^{-9/10}|\widehat f(j)\widehat h(j)|
+ \le \tfrac12\left(t^{-9/5}|\widehat f(j)|^2+
+                        s^{-9/5}|\widehat h(j)|^2\right).
+\]
+For fixed $t$ each residue $j\bmod v$ arises at most $t$ times.
+In fact its order modulo $v$ is $d/t$, as the projection on
+the first factor sends $j/Q$ to $bj/Q$. Thus $d$ is fixed, and
+two lifts differ by a multiple of
+$\operatorname{lcm}(v,Q/d)=Q/t$. Parseval bounds the sum of the first squares
+with their weights by $\sum_{t\mid b}t^{-4/5}$. Exchange $v,w$ for
+the second squares. This proves the estimate.
+\end{proof}
+
+For a set of at most $k$ speeds and $Z\ge1$ we have, with both sums
+over ordered pairs,
+\begin{equation}\label{eq:avgA}
+ \begin{aligned}
+   k^{-2}\sum_{H\le k Z}\big(A_*(a)+A_*(b)\big)&\ll Z^{1/16},\\
+   k^{-2}\sum_{H> k Z}(k/H)^\alpha\big(A_*(a)+A_*(b)\big)&\ll Z^{-1/32}.
+ \end{aligned}
+\end{equation}
+Indeed on $H\le kZ$ the proportion with $d\mid a$, relative to
+$k^2$, is at most $2^{22} Z^{1/2}d^{-1/4}$. Apply \eqref{eq:rect}
+to these edges after dividing all left vertices by $d$. For $\gamma\ge0$,
+group pairs of divisors of $a$ by their least common multiple $u$.
+There are at most $\tau(u)^2$ pairs in each group and their products
+are at least $u$. Hence
+\[
+ \left(\sum_{d\mid a} d^{-\gamma}\right)^2
+ \le \sum_{u\mid a}\tau(u)^2u^{-\gamma}
+ \ll \sum_{u\mid a}u^{-\gamma+1/200}.
+\]
+Squaring three times, starting with $\gamma=4/5$, bounds $A_*(a)^8$
+by a constant times $\sum_{u\mid a}u^{-157/200}$. After summing over
+the pairs of speeds and dividing by $k^2$, the eighth moment is
+$O(Z^{1/2}\sum_{u\ge1}u^{-207/200})$. H\"older and symmetry give the first claim.
+On $2^j kZ<H\le2^{j+1} kZ$ the second sum costs
+$O((2^j Z)^{1/16-\alpha})$ after normalization, giving the second claim.
+
+\subsection{Intervals and translations}
+At each center $n/v$ modulo one put a copy of a half-open interval
+$I_v\subset[-M_1/(2kv),M_1/(2kv)]$ with weight $f_v(n)$ as above,
+where $M_1\ge1$. The count at $t$ is the weighted sum of the indicators
+of these arcs. A second family on the same speeds may use different
+weights and intervals. In a product of counts at two times let
+$\mathcal B$ be the sum restricted to centers \emph{distinct modulo one},
+before translating the observation times.
+
+\begin{lemma}\label{le:diff}
+Assume \eqref{eq:S}. Fix $0<\eta\le1$ and take $0<T\le1/32$.
+For counts $X,Y$ of the two families at $t,t+\delta s$,
+respectively, with $|\delta|\le2$, we have
+\[
+                      \E\mathcal B=\E X\,\E Y+o(1).
+\]
+Here $t$ is uniform on the circle and $s$ is independent and uniform on
+$[T,(1+\eta)T]$. The estimate is uniform in $T,\delta$, intervals and
+weights with fixed $D,M_1,\eta$.
+\end{lemma}
+\begin{proof}
+Suppose $k\ge32M_1$. Fix two speeds with intervals $I,J$.
+Unwrap the first interval and sum over all lifts of the second.
+Their contribution, with $x$ the local coordinate in $I$, is
+\[
+       g\int_I \E_s\sum_{z\ne0} R(z)\ind_J(x+\delta s-z/Q)\dd x .
+\]
+Indeed $z/Q=m/w-n/v$ up to an integer, and all supported terms
+have $|z/Q|<1$ because $|\delta s|\le1/8$ and $|x|,|x+\delta s-z/Q|
+\le1/64$. Thus removing the equal centers removes exactly $z=0$.
+The corresponding product of means is $gQ|I||J|\bar f\bar h$.
+
+Set $W=M_1H/k+2|\delta|TQ$, and let $B$ bound the discrepancy of
+Lemma~\ref{le:ram} at this $W$. Denote the absolute difference from
+the product by $E_{vw}$. For fixed $s,x$ the labels lie in
+$Q(x+\delta s-J)$, a subinterval of $[-W,W]$. Hence
+$E_{vw}\le g|I|B$, and by exchanging speeds and reversing the shift,
+$E_{vw}\le g|J|B$. If $\delta\ne0$, exchange sides if needed so that
+$\delta>0$. Integrate in $s$ first, changing variables to
+$y=x+\delta s-z/Q\in J$. For fixed $x,y$ the label interval becomes
+\[
+ Q\big(x-y+\delta T,\ x-y+\delta(1+\eta)T\big],
+\]
+with endpoints immaterial after integration. Its length is
+$Q|\delta|\eta T$. Thus $|\delta|\eta T E_{vw}\le g|I||J|B$.
+The three estimates give
+\[
+       W E_{vw}\le (1+2/\eta)M_1^2 k^{-2}B.
+\]
+Using $B=2W$ on $H\le kZ$ for fixed $Z\ge1$ costs $o(1)$ by
+\eqref{eq:S}. On the rest, $W\ge H/k>1$. The second bound for $B$
+and \eqref{eq:avgA} cost $O_{D,M_1,\eta}(Z^{-1/32})$.
+Let $Z$ increase to conclude.
+\end{proof}
+
+For $c_v=h_v/D$ use carrier $Dv$ and labels $n\equiv h_v\bmod D$.
+Pair heights stay unchanged and the width constant increases by a factor
+$D$. For the cores at a common $\lambda$ omit zero lengths and at each
+center modulo one keep only the slowest speed, giving a longest
+interval. This preserves the union. The selection rule on a label $n$
+of carrier $Dv$ tests, for each slower speed $w$ with a positive core,
+whether $wn/v$ is integral and congruent to $h_w\bmod D$.
+Multiplication by a unit modulo $Dv$ congruent to 1 modulo $D$
+preserves these tests in both directions. Indeed the integrality test
+is $v/(v,w)\mid n$, and changing the representative by a multiple of
+$Dv$ preserves the congruence. Thus Lemma~\ref{le:diff} applies to
+retained labels and to every choice of a common subinterval per speed.
+
+\section{Three observations of the core}\label{sec:three}
+
+Use the retained positive cores at $\lambda=\mu$ under \eqref{eq:S}.
+Let $m$ be their total length per turn counted with multiplicity,
+and $L=m-p(\mu)$ the excess. We shall only need $m\le3/5$. If $m>0$,
+choose $\tau>0$ so the sum per turn of $\min(\tau,\text{length})$
+equals $3m/5$. This is possible by continuity and $\tau$ can be taken
+at most the longest core length, hence at most $1/32$ for large $k$.
+Take $s$ uniform on $[\tau,(1+\eta)\tau]$, $\eta=10^{-14}$.
+Observe at $t-s,t,t+s$. An interval can meet these times in exactly
+six nonempty patterns. Indeed, no two different translates by integers
+of the same lifted interval can be hit since $2s+1/32<1$.
+
+In the order
+\[
+          100,\quad010,\quad001,\quad110,\quad011,\quad111
+\]
+let $n=(a,b,c,d,e,f)$ count the intervals of each pattern. Put
+\[
+ z=\frac{50}{m}\sum_{\text{one turn}}(\text{length}-2\tau)_+,
+ \qquad v(z)=(30,10+z,30,20-z,20-z,z).
+\]
+We have $0\le z\le20$, since the positive parts sum to at most
+$m-3m/5$. With $u_i=m v_i(z)/50$, we claim for all sufficiently large $k$
+\begin{equation}\label{eq:moments}
+ |\E n_i-u_i|\le2\eta,\qquad
+ \big|\E(n_i n_j-\ind_{i=j}n_i)-u_i u_j\big|\le5\eta .
+\end{equation}
+
+To see this, write $l$ for an interval length and $r=\min(l,s)$.
+Measure position from the left end at the observation indicated in the
+table. Up to null endpoints the pattern is exactly the requirement
+that this position belong to the displayed subinterval.
+\[
+\begin{array}{c|c|l}
+ \text{pattern}&\text{observation}&\text{subinterval}\\ \hline
+ 100&t-s &[l-r,l)\\
+ 010&t   &[\min(r,l-r),r)\\
+ 001&t+s &[0,r)\\
+ 110&t   &[\max(r,l-r),l)\\
+ 011&t   &[0,\min(r,l-r))\\
+ 111&t   &[r,\max(r,l-r))
+\end{array}
+\]
+At $s=\tau$ the lengths summed over the intervals give exactly $u_i$.
+For example, $010$ contributes $2r-l+(l-2r)_+$ per interval, while
+$110$ contributes $l-r-(l-2r)_+$. Each endpoint varies by at most
+$\eta l$, because $r$ is constant if $l\le\tau$ and moves by at most
+$\eta\tau$ otherwise. Enlarge and contract the subinterval at $\tau$
+by $\eta l$ at either end, clipping to $[0,l)$ and allowing the
+contraction to be empty. These two fixed choices bound the moving
+subinterval, and each changes its total mean by at most $2\eta m$.
+This proves the first bound.
+
+For products over different centers, use both fixed enlargements
+for an upper bound and both contractions for a lower bound. Translate
+the first observation to $t$ and apply Lemma~\ref{le:diff} with
+$\delta=0,\pm1,\pm2$. The means are at most $m\le1$, so their product
+changes by at most $4\eta$. For sufficiently large $k$ the error of
+that lemma is at most $\eta$ uniformly. The omitted equal-center term
+is exactly $\ind_{i=j}n_i$ since at each center we retained just one
+interval and its patterns are disjoint. This proves \eqref{eq:moments}.
+
+\subsection{An integer inequality}
+Write $X=a+d+f$, $Y=b+d+e+f$, $Z=c+e+f$, $N=\sum n_i$,
+$\ell(x)=(x-1)_+$, and $c_0=20000$. The following table specifies
+three symmetric matrices and weights. The same column is used throughout
+each calculation.
+\[
+\begin{array}{c|rrr}
+ z &[0,3]&[3,9]&[9,20]\\ \hline
+ p&128028&128054&140800\\
+ s_0&188316&179750&108646\\
+ A&27432&27478&19758\\
+ B&97586&73817&21919\\
+ D&151073&154829&89962\\
+ H&189084&193867&246188\\
+ R&-54014&-54027&-26180\\
+ S&-54014&-54027&-60400\\
+ T&-38182&-39937&-22161\\
+ U&-84158&-79875&-44323\\
+ V&79368&84496&36943\\ \hline
+ B_*&6489000&7041514&9619100
+\end{array}
+\qquad
+ Q=\begin{pmatrix}
+ A&j&j&R&j&S\\
+ j&B&j&T&T&U\\
+ j&j&A&j&R&S\\
+ R&T&j&D&U&V\\
+ j&T&R&U&D&V\\
+ S&U&S&V&V&H
+ \end{pmatrix},\quad j=10000.
+\]
+
+\begin{lemma}\label{le:patterns}
+For each column and every nonnegative integer vector $n$,
+\[
+ p\big(\ell(X)+\ell(Z)\big)+s_0\ell(Y)
+       \ \ge\ c_0(N-1)-n^\top Q n+\sum_i Q_{ii}n_i.
+\]
+For $z$ in the interval of the column we have $v(z)^\top Qv(z)\le B_*$.
+\end{lemma}
+\begin{proof}
+All leading principal minors are positive. For reproducibility the
+following are their exact values, in order of size starting at one.
+\begin{center}\small
+\begin{tabular}{r|rrr}
+1&27432&27478&19758\\
+2&2576979152&1928343526&333075602\\
+3&60189892097664&44857523407428&4413207744316\\
+4&5453548777802304&4036329610542362&387812528597748\\
+5&220582687478588448&176653612829442201&22346083446700460\\
+6&6401039082068528768&5709484357342589362&1889501059585363900
+\end{tabular}
+\end{center}
+Successive completion of squares gives positive pivots, the ratios
+of consecutive minors starting with denominator one. Convexity now
+reduces $B_*$ to substitution of the two endpoints.
+Put $W=2p+s_0$ and $b'=(p,s_0,p,p+s_0,p+s_0,W)$. For $N\ge6$ use
+$\ell(x)\ge x-1$ and $6(b'_i-c_0-Q_{ii})\ge W-c_0$ in each column.
+The remaining term $n^\top Q n$ is nonnegative.
+For $N=0,\ldots,5$ the successive minima of the left side minus the
+right side are
+\[
+\begin{array}{c|rrrrrr}
+ 1&20000&0&0&15588&55588&115588\\
+ 2&20000&0&0&2&40002&100002\\
+ 3&20000&0&0&2&43842&131520
+\end{array}
+\]
+by integer substitution. A complete recursion for this small check
+starts with the empty tuple and residual $N$. For the first five
+coordinates append successively each integer from zero through the
+residual and subtract it from the residual. Append the final residual
+in position six and evaluate the difference. This visits
+$1+6+21+56+126+252=462$ tuples per column.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:sparse}]
+First assume \eqref{eq:S}. Put $\nu=\mu|V|/k$. If $\nu<.908$,
+the union bound suffices. Otherwise $\mu\ge.908$ and by continuity
+we may choose $h>0$ with $q=\mu\sum t_v/k=.908$.
+Before retaining one core per center the total core mass is
+$\nu-q\le.6$, so $m\le.6$. When $m>0$ each of $X,Y,Z$ has expected
+excess $L$. Taking expectations in Lemma~\ref{le:patterns} gives
+\[
+ p(\mu)\le m-
+       \frac{20000(11m/5-1)-B_*m^2/2500-E_0}{2p+s_0},
+ \qquad E_0=(12\cdot20000+180\cdot250000)\eta .
+\]
+Here $p$ without argument is the tabulated weight. Indeed,
+$\sum_i u_i=11m/5$, and \eqref{eq:moments} controls six linear
+terms and 36 quadratic terms with $|Q_{ij}|\le250000$. The linear
+diagonal correction is already included in the second estimate
+of \eqref{eq:moments}.
+
+The right side increases with $m$, since $2p+s_0>44000$.
+At $m=.6$ the lower bounds for $1-p(\mu)-q^2/2$, before subtracting
+$E_0/(2p+s_0)$, are respectively
+\[
+ \frac{938303}{13886625000},\qquad
+ \frac{3412933}{27241125000},\qquad
+ \frac{15085033}{24390375000}.
+\]
+Thus $1-p(\mu)-q^2/2\ge1/16000$ including the error, and this
+also holds when $m=0$. Apply Lemma~\ref{le:shortcover} with
+$e=1/200000$. Since $e(1/16000-4e)>2\cdot10^{-10}$,
+we obtain $P_{V,c}(\mu)>2\cdot10^{-10}$ for all sufficiently large $k$.
+Under \eqref{eq:A} first perform the deletion of
+Section~\ref{sec:discard} with $\epsilon=10^{-10}$. The width
+restrictions persist and the loss in good measure on restoring the
+deleted speeds is at most $\epsilon$. The conclusion is uniform
+over phases and widths for the prescribed sequence. Indeed, if it
+failed at infinitely many indices, choose a violating assignment at
+each such index. On this subsequence the deletion argument still
+gives \eqref{eq:S} for the remainders, and the same estimates
+give a strict contradiction after restoration.
+\end{proof}
+
+\subsection{The role of the three observations}
+It is useful to separate the two contributions at the limiting values of
+our parameters. With $\nu=1.508$ and $q=.908$, the leading transition
+term in the parentheses of Lemma~\ref{le:shortcover} is $q^2/2=.412232$.
+A family of cores of mass $m=.6$ would therefore leave a deficit
+of $.012232$ if we only used $p(\mu)\le m$. This is precisely the
+quantity that must be recovered from overlapping cores.
+
+The choice of $\tau$ fixes the total incidence of nonempty patterns
+at spacing $\tau$ to be $11m/5$, irrespective of the distribution
+of the core lengths. In fact an interval of length $l$ contributes
+$l+2\min(l,\tau)$ to this incidence. The only remaining parameter in
+the six means is the mass at pattern $111$, measured by $z$. The three
+columns of the table give lower bounds on the overlap loss throughout
+its range. At $m=.6$, even after the moment error they supply at least
+$.012232+1/16000$. This explains why uniform control down to the
+endpoints $z=0,20$ matters here.
+
+For $k$ speeds the ordinary lonely runner radius would require
+$\nu=2k/(k+1)$. Keeping $q$ fixed there would leave $\nu-q$ tending
+to $1.092$. The preceding proof uses the upper bound $.6$ on the
+mass and gives no such conclusion. In the next part we instead seek
+a lower bound for emptiness from a third moment. That change requires
+control of triples of speeds.
+
+\clearpage
+\part{A reduction for arbitrary phases}
+
+\section{A cubic minorant at two times}\label{sec:cubicminor}
+
+The next goal is to leave positive measure uncovered with a total
+interval length greater than two. The quadratic test from Section~7
+uses only pairs of distinct centres. Here we can afford to count
+triples. We use a cubic polynomial in counts at two times, with
+nonpositive cubic terms in its falling factorial expansion. This
+sign lets us use upper bounds on triple intersections.
+
+Let $x,y,z$ count objects marked only at the first time, only at
+the second time, or at both times, respectively. Put
+\begin{align*}
+ Q(x,y,z)={}&-\frac{(z-1)(z-4)(z-5)}{24}
+      -\frac{(z-1)(z-4)}{12}(x+y)\\
+ &+\frac{1-z}{12}\left(\binom{x}{2}+\binom{y}{2}\right)
+      -\frac1{72}\left(\binom{x}{3}+\binom{y}{3}\right)-\frac{xy}{6}.
+\end{align*}
+Then
+\begin{equation}\label{eq:cubic}
+       Q(x,y,z)\le\frac{\ind_{x+z=0}+\ind_{y+z=0}}2 .
+\end{equation}
+For $z\ge1$ except 2 and 3 all terms are nonpositive.
+At $z=2,3$, respectively, writing $m=x+y$ and dropping the pure
+cubics gives upper bounds $-(m-2)(m-3)/24$ and $-(m-1)(m-2)/12$.
+At $z=0$ increasing $x$ by one changes $Q$ by
+$-(x^2-13x+48)/144-y/6<0$. By symmetry it suffices to substitute
+$x,y\in\{0,1\}$, giving $5/6,1/2,1/2,0$.
+
+For the averaging argument expand $Q$ in falling factorials
+$[x]_i=x(x-1)\cdots(x-i+1)$ with $[x]_0=1$.
+The constant is $5/6$, the linear part $-5z/6-(x+y)/3$ and the
+quadratic part
+\begin{equation}\label{eq:quad}
+ \frac7{24}[z]_2+\frac13 z(x+y)+\frac1{24}([x]_2+[y]_2)-\frac16 xy .
+\end{equation}
+The cubic part is
+$-[z]_3/24-[z]_2(x+y)/12-z([x]_2+[y]_2)/24-([x]_3+[y]_3)/432$.
+For $x=q+d$, $y=q-d$, $z=u$, replacing the falling factorials by
+ordinary powers gives
+\begin{align}
+ F(q,u)+d^2\left(\frac{3-u}{12}-\frac q{72}\right),\qquad
+ F(q,u)={}&\frac56-\frac{5u}6+\frac{7u^2}{24}-\frac{u^3}{24}
+ \nonumber\\[-2pt]
+ &+2q\left(-\frac13+\frac u3-\frac{u^2}{12}\right)
+            -\frac{(1+u)q^2}{12}-\frac{q^3}{216}.\label{eq:cubicvalue}
+\end{align}
+We take
+\[
+          \mu=13/6,\qquad q=9/25,\qquad \delta=1/14000 .
+\]
+On $0\le u\le\mu+\delta-q$ the correction is nonnegative and $F$
+decreases. Its $u$ derivative is
+$-u^2/8+(7/12-q/3)u-5/6+2q/3-q^2/12$ with negative discriminant.
+At the right endpoint
+\begin{equation}\label{eq:slack}
+       F=\frac{2307203782493}{1778112000000000}>
+                                  4\delta+.00101 .
+\end{equation}
+The ability to use \eqref{eq:cubicvalue} with unequal first and second
+means will allow independent choices of all the initial phases.
+
+\section{Selection at two scales}\label{sec:selection}
+
+For $h\in\{3,4\}$ use the size threshold in Theorem~\ref{th:cubic}
+or \ref{th:quartic}, respectively, and the parameters
+\begin{equation}\label{eq:params}
+\begin{array}{c|ccc}
+ h&B&\kappa&J_h\\\hline
+ 3&2^{60}&2^{26}&2^{36}\\
+ 4&2^{34}&2750&14400
+\end{array}
+\qquad
+ K=2^\kappa k,\qquad R=k^{1/10},\qquad W=k.
+\end{equation}
+We have $\log_2 k\ge\max(500000,180\kappa)$, so that
+$B^2<R<W$ and $2\mu R<k$. Define $\mathcal N$ to be the number
+of ordered tuples $(i,j,l,a,b,c)$ on three distinct speeds with
+\begin{equation}\label{eq:n}
+ \min(H_{ij},H_{il},H_{jl})>R,\qquad
+ av_i+bv_j+cv_l=0,\qquad 1\le |a|,|b|,|c|\le K ,
+\end{equation}
+where $H_{ij}=H(v_i,v_j)$ and the coefficients are integers.
+\begin{proposition}\label{pr:transfer}
+Let $V$ have size $k$, satisfy $G_h$, and have $\mathcal N\le2^{-70} k^3$.
+Then for every $c\in\R^V$ we have $P_{V,c}(\mu)>1/1000$.
+\end{proposition}
+
+\subsection{Neighbors and collisions}
+At each prime replace the distinct valuations in increasing order
+by $0,1,\ldots$ and form the resulting positive integers $x_i$.
+These are distinct. For every subset, each quotient by its common
+gcd in the compressed list, raised to the $h$th power, divides the
+corresponding quotient in the original list. This follows by taking
+the minimum level at each prime. For fixed $i$ there are at most $2m$
+possible $j$ at compressed pair height exactly $m$, since the two
+coordinates of the reduced ratio determine $x_j$. Thus for $Y\ge1$,
+\begin{equation}\label{eq:height-tail}
+ \#\{j:H_{ij}\le Y\}\le Y^{2/h},\quad
+ \sum_{j:H_{ij}>Y}\frac1{H_{ij}}\le
+                5Y^{2/h-1}.
+\end{equation}
+For the first inequality count all ordered numerator-denominator
+pairs with both coordinates at most $Y^{1/h}$. For the sum, writing
+$L=\lfloor Y^{1/h}\rfloor$, heights in the compressed list up to
+$L$ contribute at most $L^2/Y$. Beyond $L$ they contribute at
+most $2\sum_{m>L}m^{1-h}\le2L^{2-h}/(h-2)$ by integration.
+Since $L\ge Y^{1/h}/2$ the second assertion follows for both values
+of $h$.
+In particular at $Y=B$, using $L=2^{20},362$ in the two rows, respectively,
+\begin{equation}\label{eq:badcost}
+      2\mu\left(\frac{L(L+1)}B+\frac{2L^{2-h}}{h-2}\right)<\delta.
+\end{equation}
+
+Call $i$ active, an event denoted by $C_i$, if
+$\|v_i t-c_i\|\le\mu/(2k)$ or $\|v_i(t+s)-c_i\|\le\mu/(2k)$,
+for a fixed $s$ to be chosen. If $H_{ij}\le R$ and $i\ne j$, each
+of the four time choices has at most one possible difference label in
+a period of $\gcd(v_i,v_j)t$. Indeed the label lies in an interval
+of length $(a+b)\mu/k<1$, with $a,b$ as in Section~\ref{sec:handoff}.
+Each such label fixes the two lifts up to a joint shift of
+one full period, as in \eqref{eq:label}. The intersection for that
+choice has length at most $\mu/(kH_{ij})$ in this coordinate. It follows from \eqref{eq:badcost} that
+\begin{equation}\label{eq:badpairs}
+        \sum_{i<j,\ B<H_{ij}\le R}\PP(C_i\cap C_j)\le\delta.
+\end{equation}
+We call these simultaneous activations intermediate pairs.
+
+Order the indices once and for all. An active index is a \emph{candidate}
+if no earlier active index is within height $B$. Label a candidate
+by all the times witnessed among its active $B$-neighbors including
+itself. There are three labels, only first, only second, and both.
+Finally keep a candidate if no earlier candidate is within height $R$.
+Kept indices have all mutual heights greater than $R$.
+
+Without intermediate pairs, $B$-adjacency among active indices is an
+equivalence relation, by $H_{il}\le H_{ij}H_{jl}$ (multiply reduced
+fractions). Its components each contribute one candidate and all
+candidates are kept. Hence either one-time empty probability after the
+last selection exceeds the corresponding original probability by at
+most $\delta$. For candidate counts before this selection write $x,y,u$
+for the three means. Assign one witness to each candidate bearing a
+given time. Repeated use of a witness costs at most the number of pairs
+of candidates using it, necessarily at heights in $(B,B^2]$. Indeed a witness used $r\ge1$ times has at most
+$r-1\le\binom r2$ surplus uses, and one such pair can only occur
+in one group for the time being considered. The original expected
+number of hits at either time is $\mu$, so
+\[
+                      x+u,\ y+u\le\mu+\delta .
+\]
+All these means vary continuously in $s$. Changes of Boolean functions
+of the finitely many arc events are supported on the union of their
+symmetric differences. At $s=0$ we have $x+y=0$.
+If $(x+y)/2$ never reaches $q$, integrate $u$ in $s$. There are at
+most $k(1+B^2)^2$ triples of an index and two witnesses. With $s$
+and $t$ independent uniform, $t,t+s$ are independent uniform, even
+when the witnesses coincide. Thus some $s$ has $u\le(1+B^2)^2\mu^2/k$.
+The union bound on the two counts, averaged over the times, already
+gives good proportion at least $1-q-u-\delta>.001$. In the remaining
+case fix $s$ with $(x+y)/2=q$. Then $u\le\mu+\delta-q$.
+
+\subsection{A common denominator for all labels}
+Let $L_*$ be the least common multiple of all
+$v_i/\gcd(v_i,v_j)$ with $H_{ij}\le B$. Each positive valuation
+of such a quotient is at least $h$. Thus each contributing prime is
+at most $B^{1/h}$ and each prime power in $L_*$ is at most $B$.
+Therefore
+\begin{equation}\label{eq:common}
+ \log_2 L_*\le
+ \begin{cases}60\cdot2^{20}& h=3,\\34\cdot72 & h=4,\end{cases}
+                \qquad 2^{60}B^6 L_*\le 2^\kappa .
+\end{equation}
+There are 72 primes at most 362, checked by crossing out multiples
+of the primes through 19, retaining the primes themselves.
+
+Consider any candidate indicator with a specified label. Substitute
+$L_*t$ for $t$, leaving $s$ fixed. This preserves joint time averages
+by periodicity. The indicator is now $f_i(v_i t)$, since each
+$B$-neighbor gives two tests of the form
+\[
+            \|n x-\theta\|\le\mu/(2k),\qquad
+           n=L_*v_j/v_i\in\Z,\quad 1\le n\le B L_*,
+\]
+at $x=v_i t$. The tests at the second time use
+$\theta=c_j-v_j s$. There are at most $2B^2$ tests. Call a Boolean
+combination of tests a function of cost at most $C$ if the sum of
+their frequencies $n$ is at most $C$. In particular our functions
+have cost at most $C_*=2B^3L_*$.
+
+\subsection{Lower estimates for the positive quadratic terms}
+For two such functions $f,g$ of cost at most $C$, with means at most
+$r$, we have
+\begin{equation}\label{eq:grid}
+  \left|\E_t f(vt)g(wt)-\E f\,\E g\right|
+       \le \frac{24Cr}{H(v,w)} .
+\end{equation}
+To prove this, write $v/w=a/b$ in lowest terms and average over the
+translations $t+j/w$, $0\le j<b$. This fixes $g$ and averages $f$
+over a shifted grid of $b$ equally spaced points. Its grid average
+differs from its integral by at most $24C/b$. Indeed slide the grid
+a distance between zero and $1/b$ and integrate over that distance
+with uniform probability. A change of a test at frequency $n$ requires
+the starting $n x$ to be within $n/b$ of an endpoint modulo one.
+For $n<b$ each endpoint has at most $n+3\le4n$ relevant lifts,
+each accounting for at most three grid points. If $n\ge b$ the
+same bound is immediate. Summing over both endpoints and all tests
+gives the stated grid error. Multiply by the mean of $g$ and
+interchange the two functions if $a>b$.
+
+Use $r=2\mu/k$ and first count ordered pairs of candidates with
+$H_{il}>W=k$. For each fixed pair of labels the product of the
+corresponding candidate means, summed without restriction, exceeds
+the expected count of these far pairs by at most
+\begin{equation}\label{eq:pairerror}
+         4\mu^2 k^{-1/3}+240\mu C_* k^{-1/3}.
+\end{equation}
+Indeed omitting $H_{il}\le k$, repetitions included, costs at
+most $k k^{2/3} r^2$ by \eqref{eq:height-tail}. On the remainder
+use \eqref{eq:grid} and the same tail estimate. Here and below
+we use $h=3$ in bounds valid for both gaps.
+
+If a candidate $i$ is discarded, it has a conflicting earlier
+candidate $j$ at intermediate height. For each $l$ with $H_{il}>k$
+charge the possible lost pair to $C_i\cap C_j\cap C_l$. We may use
+the original variable $t$ in these three events. The first intersection
+has cost at most $4R$ in the coordinate $\gcd(v_i,v_j)t$, while
+$C_l$ has cost at most 2 in $v_l t$. The height of these two
+frequencies is at least $H_{il}/R$ by submultiplicativity.
+Thus the sum of the probabilities of all the charged events is at most
+\begin{equation}\label{eq:conflict}
+               2\mu\delta+960\mu R^{2+2/3}k^{-1/3}.
+\end{equation}
+The product contribution uses \eqref{eq:badpairs} and
+$\sum_l\PP(C_l)\le2\mu$. In the error term there are at most
+$R^{2/3}$ earlier choices per $i$, and for each such choice the
+covariances sum to at most $24\cdot4 R^2 r\cdot5k^{-1/3}$.
+Each lost unordered pair is charged at least once. The positive
+coefficients in \eqref{eq:quad}, with both orders included, give
+weight at most $7/12$ to each realized unordered pair, since each
+endpoint bears just one label. Hence \eqref{eq:conflict} is to be
+multiplied by $7/12$ just once.
+
+\subsection{Upper estimates for the negative terms}
+For the negative terms we may replace kept indicators by majorants of
+candidate indicators but retain the condition that pair heights exceed
+$R$. Use the common substitution again. Put
+\[
+ \rho=\frac{2^{-45}}{k B^3 L_*},\quad N=2^{60} k B^6 L_*,
+ \qquad F_N(x)=\frac1N\left|\sum_{a=0}^{N-1}e(ax)\right|^2 .
+\]
+For each $f_i$, add to it the sum of the indicators that $n x$
+is within $n\rho$ of either endpoint of a defining test of frequency
+$n$, using both endpoints in every test. Call the result $g_i$.
+The extra integral is at most $4 C_*\rho=2^{-42}/k$, and
+$g_i(x-y)\ge f_i(x)$ when $\|y\|\le\rho$ by the endpoint test.
+Orthogonality gives $\int F_N=1$. Geometric summation and
+$|\sin\pi y|\ge2\|y\|$ give $F_N(y)\le1/(4N\|y\|^2)$ off the integers.
+Thus the mass outside $\|y\|\le\rho$ is at most
+$1/(2N\rho)=2^{-16}/B^3\le2^{-44}$. Consequently
+\[
+    f_i(x)\le \frac{(F_N*g_i)(x)}{1-2^{-44}}.
+\]
+The polynomial on the right is nonnegative, with mean at most
+$\E f_i+2^{-36}/k$ since $\E f_i\le r$. Every coefficient has
+modulus at most this mean, hence at most $6/k$.
+
+For a fixed ordered pattern of two or three labels, integrate products
+of these polynomials evaluated at $v_i t$. The frequencies in the
+surviving terms satisfy $\sum n_i v_i=0$ with $|n_i|\le N\le K$ by
+\eqref{eq:common}. With two nonzero frequencies on $i,j$ the number
+of choices is at most $2K/H_{ij}$, since they are opposite multiples
+of the reversed reduced pair. Summing over all ordered pairs with
+$H_{ij}>R$ gives at most
+\[
+          10 k K R^{-1/3}\le2^{-70}k^2
+\]
+by \eqref{eq:height-tail} and $\log_2 k\ge\max(500000,180\kappa)$.
+For triples, the zero slot can be in any of three positions, with at
+most $k$ choices there. With three nonzero frequencies there are at
+most $\mathcal N$ terms. Thus after summing over indices, all
+nonconstant frequency contributions in absolute value cost at most
+$6^2\,2^{-70}$ and $4\cdot6^3\,2^{-70}$ in the two cases.
+For the constant terms drop the separation restriction. We obtain
+products of the candidate means increased by at most $2^{-36}$ per
+factor after summation over the indices. All enlarged factors are at
+most 6, so the increase costs at most $3\cdot6^2\,2^{-36}$ per product.
+
+\begin{proof}[Conclusion of Proposition~\ref{pr:transfer}]
+Use \eqref{eq:cubic} on the kept counts. The linear coefficients
+are nonpositive. For $-xy/6$ and all cubic terms the preceding upper
+bounds apply, since falling factorials select distinct indices and
+labels at any one index are disjoint. For the positive quadratics
+use \eqref{eq:pairerror} and \eqref{eq:conflict}. For clarity,
+$C_*\le 2^{181+\kappa}$ and $R^{2+2/3} k^{-1/3}=k^{-1/15}$, so
+\eqref{eq:pairerror} and the second term of \eqref{eq:conflict}
+are each below $10^{-7}$. The error just obtained for each negative
+product is also below $10^{-7}$. Even allowing twenty terms, each
+with coefficient at most one in absolute value, the total of these
+errors is below $5\cdot10^{-6}$. Including the cost of changing
+emptiness, the remaining loss is at most
+$(1+7\mu/6)\delta<4\delta$. The original one-time empty probabilities
+are equal by translation. Equations \eqref{eq:cubicvalue} and
+\eqref{eq:slack} now give the assertion.
+\end{proof}
+
+\subsection{Why the remaining count matters}
+The factors $6/k$ in the Fourier estimates explain the normalization
+of $\mathcal N$. A term involving three distinct speeds can be charged
+at this rate cubed, but one speed triple may support many frequency
+triples. A count of the speed triples alone cannot justify this step.
+
+In the following part we separate the relations for a given triple
+according to the dimension of their span. In dimension two a shortest
+row and an independent row bound the size of the primitive speed
+triple. In dimension one it is the primitive \emph{coefficient} row
+that determines the multiplicity. When its maximum coefficient is in
+$(U/2,U]$, one pays at most $4K/U$ per speed triple. In particular
+a bound of the form $k^2 U^{1-\sigma}$ with $\sigma>0$ contributes
+at most
+\[
+                 4 (K/k)\,U^{-\sigma}
+\]
+to $\mathcal N/k^3$ at that scale. This makes the starting scale of
+such a bound important even though the powers of $k$ have cancelled.
+
+Two obstacles to using the same estimates for square speeds are
+visible already. At $h=2$ the sum of $2m^{1-h}$ in the proof of
+\eqref{eq:height-tail} would be harmonic. Also, the direction count
+in Lemma~\ref{le:directions} below has exponent $2/h$, which reaches
+one at $h=2$. These are limitations of the estimates. Neither
+implies a lower bound on the actual number of relations.
+
+\clearpage
+\part{Heights and short relations}
+
+\section{Pinned arithmetic inputs}\label{sec:pins}
+
+The remainder of the mathematical argument is conditional. We use
+two texts from \code{openai/math}, fixed at Git commit
+\begin{center}\small
+\code{25d68c071b4859f800ddbe07a3d51f37830104d2}.
+\end{center}
+The identifiers in the references are Git object names for the
+individual TeX sources. Here \pinP\ means the rational case of
+Theorem 2.1 with Lemma 2.2 and the local conventions in
+\cite{P}. The letter \pinO\ means the $X$ part of the fiber comparison
+and local results in Sections 3--6 of \cite{O}. We describe the inputs
+and the deductions from them separately. The cubic argument uses
+only \pinP. In particular it does not require the version for
+nonrational marks or a uniform exceptional-set theorem.
+
+\subsection{The rational comparison in P}
+We specify the exact case of the upstream input. Use the field $\Q$,
+a matrix $L=M/\sqrt{\det M}$ with $M$ integral of positive determinant,
+and the fixed mark $r=(1,0)$. The height of a primitive integral
+row $v$ is $h_L(v)=\log\|vL\|_2$, since its finite-place correction
+vanishes. Give the mark order $a\in\Z_{\ge1}$ on $[1,T)$, $T\ge2$,
+and order zero elsewhere. At each prime choose a pair of integral rows
+$\alpha_p,\beta_p$ of determinant one and give the first line weight
+$w_p\ge0$. We take $\alpha_{p,2}\ne0$ and use $\alpha_p=(0,1)$,
+$w_p=0$ off a finite set $I$. The mark carries mass $a(1-1/T)$.
+Stability means that after adding the weights on coincident flag
+lines, each line, including the mark, carries at most half the total
+mass. Equality is allowed.
+
+In this case \cite[Theorem 2.1 and Lemma 2.2]{P} give the comparison
+\begin{equation}\label{eq:P}
+ \sum_{p\in J}\left(D_p^0-\tfrac12 C_p^0-w_p h_L(\alpha_p)\right)
+ \le a(1-1/T)h_L(r)+\tfrac12(C_r+D_r)
+\end{equation}
+for stable data. Here $J$ is a finite prime set containing $I$,
+all primes up to $T$ and the support of the gains. The explicit
+terms are
+\begin{align*}
+ C_p^0&=a^2\log p\sum_{i\ge1}\int_{p^i<z<T}\frac{\dd z}{z^2}
+     =a^2\log p\sum_{i\ge1}(p^{-i}-T^{-1})_+,\\
+ C_r&=\tfrac12a^2(1-1/T)
+   \left(\frac{T\log T-(T-1)\log(T-1)}{T-1}
+                     -\gamma-\log(2\pi)\right),\\
+ D_r&=-\tfrac14a^2\iint_{[1,T)^2}
+                     \frac{\dd z\,\dd z'}{zz'(z+z')}.
+\end{align*}
+The first integral uses the overlap of $[1,T)$ with its $p^i$
+dilate. The negative reflection sign in $D_r$ comes from a rational
+mark paired with itself. Here $\gamma$ is Euler's constant, equivalently
+the infimum of the decreasing sequence $\sum_{i=1}^n1/i-\log n$.
+
+\subsection{What is required of a local reading}
+We explain the precise information about $D_p^0$ retained from
+the comparison. Normalize the valuation $\nu$ on $\mathbb C_p$
+by $\nu(p)=\log p$. The local conventions of \cite[lines 727--805]{P}
+use $A=W(\mathcal O_{\mathbb C_p^\flat})$, the ring of Witt vectors,
+its Frobenius $\varphi$, evaluation $\theta$, and multiplicative
+lifts $\langle t\rangle$ obtained by choosing compatible $p$th roots.
+Set $\xi=p-\langle p\rangle$ and $K=A[1/p]$. The ring is a domain
+and $\xi\ne0$ (the lift of the root system of $p$ is nonzero modulo
+$p$). Evaluation maps $A$ onto $\mathcal O_{\mathbb C_p}$ with
+kernel $\xi A$, and $K$ onto $\mathbb C_p$ with kernel $\xi K$.
+Nonzero integral lifts, called brackets, multiply, have nonzero
+evaluation and are ordered by divisibility in $A$ according to
+the valuations of their evaluations. Indeed divide root systems
+coordinatewise. The set of these brackets contains $p-\xi$.
+
+Write $z=p^s u$ with $1\le u<p$ and use the slots $s\ge0$ with
+$z<T$. At a given $u$ the same column is tested at all these slots.
+Its two flag readings belong to $T_{uw_p/2}A,T_{-uw_p/2}A$,
+respectively, where $T_b$ denotes a bracket of valuation $b$,
+or an inverse for $b<0$. Start with shifts in $(\log p)\Q$.
+Read successively in increasing $s$ and then increasing layer
+$j=0,\ldots,a-1$. The order is admissible, so it gives the gain of
+\cite[Lemma 2.2]{P}. With $\xi_s=\varphi^{-s}\xi$ and
+$\theta_s=\theta\varphi^s$, read the first coordinate divided by
+$\xi_s^j$ under $\theta_s$, on the kernel of all preceding readings.
+This uses the mark $r$ itself as its primitive representative.
+Denote the minimum valuation of a nonzero reading by
+$f_{s,j}(p^su w_p)$. The dependence on $p$ is suppressed.
+
+For a slot that occurs, all lower slots occur. Thus the preceding
+constraints at a layer do not depend on later slots. For $p^s<T$
+one may take $u=1$ and vary the shift in the local lemma independently
+of global stability. With this prefix fixed the lemma gives continuous
+functions $f_{s,j}$ of $x=p^s u w_p$, which may be extended constantly
+to negative arguments. The input used below is
+\[
+ D_p^0=\sum_{s : \,p^s<T}p^{-s}\sum_{j<a}
+    \int_1^{\min(p,T/p^s)}
+        f_{s,j}(p^s u w_p)\,\frac{\dd u}{u^2}
+\]
+together with the following necessary conditions at every
+$x\in(\log p)\Q_{\ge0}$. There exist a bracket $Z$, a column $Y$
+over $K$, elements $b,c\in A$ and $y\in K$ such that
+\begin{equation}\label{eq:flag}
+ \begin{gathered}
+ \nu(\theta Z)=x/2,\qquad
+ \alpha_p Y\equiv Z b,\qquad Z\beta_p Y\equiv c,\qquad
+ Y_1\equiv\xi^j y\pmod{\xi^a K},\\
+ \theta y\ne0,\qquad f_{s,j}(x)=\nu(\theta y).
+ \end{gathered}
+\end{equation}
+All three congruences use the same modulus. To see this, apply
+$\varphi^s$ to the minimizing column in the slot quotient. This
+multiplies the bracket valuations by $p^s$ and takes $\xi_s$ to $\xi$.
+Nonzero brackets become units modulo $\xi^a$ because they are
+nonzero modulo $\xi$ and the residual ideal is nilpotent. Lift
+both coordinates to $K$ and clear the inverse bracket on the
+second row. The first $j$ vanishing readings give the third
+congruence. This deduction explains why it suffices to retain a
+separate witness for each layer in the formal comparison input.
+The estimate for $f_{s,j}$ is proved next.
+
+\begin{lemma}[Contact budget under \pinP]\label{le:contact}
+Use the above $r,L,a,T$. For a finite set of primes $I$ take
+primitive integral rows $\alpha_p$ with $\alpha_{p,2}\ne0$ and
+integers $m_p\ge0$ satisfying
+\[
+     p^{m_p}\mid\alpha_{p,2},\qquad
+     h_L(\alpha_p)\le(a/2)(\log T-\log 2).
+\]
+For any $H\ge\max(0,h_L(r))$ we have
+\begin{equation}\label{eq:contact}
+   Z_0=\sum_{p\in I}(m_p+1-a)_+\log p \le3T(H+a\log T/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Complete the flags by B\'ezout and take
+$w_p=(m_p+1-a)_+\log p/T$ on $I$. Write $U_0=H+a\log T/2$.
+If the mark has more than half the total mass then
+$Z_0/T<a(1-1/T)\le a\le3U_0$. Here $\log 2\ge2/3$ by integrating
+the tangent lower bound for $1/x$ at $3/2$ on $[1,2]$.
+If a flag line has more than half the mass, the primitive
+representatives on it agree up to sign. Hence their $p^{m_p}$
+divide a common nonzero determinant $\det(r,\alpha_p)=\alpha_{p,2}$
+up to sign. Its absolute value is at most $\|rL\|_2\|\alpha_pL\|_2
+\le e^{U_0}$ since $\det L=1$. Thus $Z_0<2U_0$ in this case.
+
+Suppose now that the data are stable. Fix $p$ and a layer $j$ at
+slot $s$. At a rational shift $x\ge0$ in units of $\log p$ with
+$x\le T w_p$, use \eqref{eq:flag}. Suppress the subscript $p$ on
+the rows. Since $r=\beta_2\alpha-\alpha_2\beta$, we have
+\[
+         Z\xi^j y\equiv Z^2\beta_2 b-\alpha_2 c\pmod{\xi^a K}.
+\]
+We claim that $\alpha_2$ belongs to $Z^2 A$ modulo $\xi^a K$.
+For $w_p=0$, $x=0$ and the bracket is a unit in $A$. Otherwise
+$m=m_p\ge a$, and
+\[
+       p^m\equiv\sum_{i=0}^{a-1}\binom mi
+                  (p-\xi)^{m-i}\xi^i\pmod{\xi^a K}.
+\]
+Every bracket $(p-\xi)^{m-i}$ is divisible in $A$ by $Z^2$
+since $(m-i)\log p\ge x$. This proves the claim by the
+divisibility assumption on $\alpha_2$.
+
+Cancel $Z$ modulo $\xi^a$ to obtain $\xi^j y\equiv Z b'$ with
+$b'\in A$. Coprimality of $Z$ and $\xi$ in $K$ implies
+$b'\in\xi^j K$. This implies $b'\in\xi^j A$. Indeed if $\xi v\in A$
+for $v\in K$, evaluation kills $\xi v$ and gives $\xi v=\xi v_0$
+for some $v_0\in A$. Cancel $\xi$ and iterate. Write $b'=\xi^j b''$,
+$b''\in A$. Dividing the congruence by $\xi^j$ still leaves a
+positive power of $\xi$ as modulus. It follows that
+$\theta y=\theta Z\cdot\theta b''$ and $f_{s,j}(x)\ge x/2$.
+Continuity extends this to the whole interval $0\le x\le T w_p$.
+Summing the integrals by $z=p^s u$ gives
+\[
+ D_p^0\ge(a/2)w_p\log T,\qquad
+ D_p^0-w_p h_L(\alpha_p)\ge(a/2)w_p\log 2 .
+\]
+
+For $T\ge2$ the entropy quotient in $C_r$ is at most $2\log 2$.
+In fact applying $\log x\le x-1$ at $T/2$ and $T/(2(T-1))$
+with weights $1,T-1$ gives the sharper bound $T\log 2/(T-1)$.
+As $\gamma\ge0$ by integral comparison, $C_r+D_r\le0$.
+Also $T(p^{-i}-T^{-1})_+\le\lfloor T/p^i\rfloor$. Counting
+the multiples of every prime power in the factorial gives
+\[
+     \sum_{p\in J} C_p^0 \le
+        \frac{a^2}{T}\log(\lfloor T\rfloor!)\le a^2\log T.
+\]
+Thus \eqref{eq:P} implies $(a\log 2)Z_0/(2T)\le a U_0$.
+This proves \eqref{eq:contact}.
+\end{proof}
+
+\section{Directions beyond a determinant bound}\label{sec:directions}
+
+Call a positive integer $h$-powerful if each positive prime
+exponent is at least $h$. The next bound is uniform even when the
+coefficients of the linear form are arbitrarily large.
+
+\begin{lemma}[Under \pinP]\label{le:directions}
+Let $h=3$ or $4$, $W_0=2^i$, $U=2^j$ with $0\le i\le j$ integers,
+and $X,Y$ coprime integers. Count rational directions with an
+integer representative $(a,b)$ satisfying
+\[
+ \max(|a|,|b|)\le W_0,\qquad J=aX+bY\ne0,\qquad
+ Q\mid J,\qquad Q>W_0^2/2,\qquad |J|/Q\le U^2
+\]
+for some $h$-powerful $Q$. Their number is at most
+$2^{26}(j+2)^2 W_0^{2/h}$.
+\end{lemma}
+\begin{proof}
+For $W_0=1$ there are at most eight nonzero rows. Otherwise fix
+one witness per direction. Choose a maximal subset of the full prime
+powers of $Q$ having product $D\le W_0^2/2$. Its complement has
+product $R=Q/D>1$, and $Dp^m>W_0^2/2$ for every $p^m\parallel R$.
+Write $r=(Y,-X)$, choose an integer row $s$ with $s(X,Y)^\top=1$,
+and write $M$ for the matrix with rows $r,Ds$. It has determinant
+$D$. Before multiplying the second row by $D$ the matrix is
+unimodular, so every row giving a multiple of $D$ under the linear
+form is an integer combination of $r,Ds$. Hence
+\[
+        (a,b)=q_0\alpha M,\qquad q_0\alpha_2=J/D=R(J/Q)
+\]
+with $q_0$ a positive integer and $\alpha$ a primitive row.
+Set
+\[
+ L=M/\sqrt D,\quad B=(2W_0^2/D)^{1/h},\quad
+ H=\log(2\max(|X|,|Y|)),\qquad L_0=1+\log(2U).
+\]
+Then $B\ge1$, $q_0^2\|\alpha L\|_2^2\le B^h$,
+$h_L((1,0))\le H$ and $\log(2B)\le 2L_0$.
+
+Group rows by $D$ and the pair of floors of $4a/W_0,4b/W_0$,
+giving at most 81 cells for each $D$. In one such cell every prime
+occurring in a remainder $R$ belongs to just one chosen direction.
+Indeed if a prime is shared, let $m$ be the lower of its two
+multiplicities. Then $Dp^m$ divides both linear values. Elimination
+shows that it divides the two-row determinant times both $X$ and $Y$,
+hence the determinant itself. Subtracting the two rows bounds the
+absolute determinant by $W_0^2/2$, a contradiction.
+
+In the cell discard the following rows.
+\begin{itemize}
+\item At most one with $\|\alpha L\|_2<1$. Two would give a
+nonzero integral determinant of magnitude less than one, since
+the same $L$ applies throughout the cell.
+\item At most one with $\max(|X|,|Y|)>2W_0|J|$. If two existed,
+eliminating one coordinate would bound the larger of $|X|,|Y|$
+times their nonzero absolute determinant strictly below that larger
+coordinate magnitude.
+\item At most $B$ for which $R$ has a prime divisor at most $B$,
+by disjointness of the prime sets.
+\end{itemize}
+
+Every remaining row satisfies
+\[
+  H\le\log R+5L_0,\qquad H+4L_0\le16 L_0\log R,
+\]
+since $2\max(|X|,|Y|)\le4W_0 D R U^2\le2U^5 R$,
+$L_0\ge1$ and $\log R\ge\log 2\ge2/3$.
+For each $p^m\parallel R$ set $e=\ord_p q_0$. Since
+$p>B$ and $q_0^2\le B^h$, we have $e<h$. Use order $a_*=h-e$
+and $T=2B$. Then $p^{m-e}\mid\alpha_2$ and
+\[
+       \|\alpha L\|_2\le B^{h/2}/p^e\le B^{a_*/2}.
+\]
+This fits Lemma~\ref{le:contact} with flag $\alpha$ and contact
+$m-e$, contributing $(m+1-h)\log p\ge(m/4)\log p$.
+Apply that lemma once for each of the at most four orders, with all
+the corresponding primes in the cell together. We obtain
+\[
+      \sum_{\text{remaining rows}}\log R
+         \le 4\cdot4\cdot6 B(H+4L_0).
+\]
+Consequently at most $1536 L_0 B$ rows remain. Restoring the discarded
+rows and summing over cells gives at most $2^{17} L_0 B$ directions
+per $D$.
+
+Each such $D$ admits a representation
+$x^h y_1^{h+1}y_2^{h+2}y_3^{h+3}$, with $y_3=1$ if $h=3$.
+Indeed at each prime remove a single exponent $h+r$ when the
+residue $r$ modulo $h$ is positive. What remains is a nonnegative
+multiple of $h$. Hence
+\[
+ \sum_{\substack{D\le U^2\\D\text{ is }h\text{-powerful}}} D^{-1/h}
+ \le (1+\log U^2)\left(\sum_{n\ge1}n^{-5/4}\right)^3
+ \le 125(1+\log U^2)
+\]
+by integral comparison. Since $L_0\le j+2$ and
+$B\le2W_0^{2/h}D^{-1/h}$, summation proves the lemma using
+$2^{17}\cdot500\le2^{26}$.
+\end{proof}
+
+\section{A height estimate for the quartic case}\label{sec:O}
+
+The second input concerns a primitive sum of positive integers.
+We need an estimate allowing small prime orders in any of the three
+terms. We isolate the local tests we use, then prove the bound at
+orders one and two by pairing adjacent fourth roots.
+
+\subsection{The comparison on twelve points}
+Take $A=B+C$ with $B,C>0$ and $A,B,C$ pairwise coprime.
+The sum remains primitive over the Eisenstein integers by B\'ezout.
+Put $H=\log A$. In \pinO\ use the $X$ cover only. Work in a finite
+Galois extension $E/\Q$ containing $i$ with $i^2=-1$, a primitive
+cube root of unity $\zeta$, and all twelve points given by
+\[
+             t^4=-B/C,\qquad U^3=i(1+t)/(1-t),\qquad
+             [L(U)]=[1-U : \zeta-\zeta^2 U].
+\]
+The marks are nonrational by \cite[Lemma 3.1]{O}, so neither
+coordinate vanishes. Use the real Gram matrix
+$(2/\sqrt3)\left(\begin{smallmatrix}1&1/2\\1/2&1\end{smallmatrix}\right)$,
+the finite maximum norms and weights
+$n_v=[E_v : \Q_p]/[E : \Q]$ summing to one over $v\mid p$.
+In this section write $v$ also for the valuation with $v(p)=1$,
+and use $\log p$ explicitly in global sums. For each mark separately
+use order two on $[1,4)$ and zero elsewhere, of mass $3/2$ for
+$\dd z/z^2$. At a given place and mark use one integral unimodular
+flag basis and one nonnegative weight across all frequencies.
+Positive weights occur only at finitely many places on the six
+rational flags $[L(\omega)]$, $\omega^6=1$. The flag heights are
+$\frac12\log(2/\sqrt3)$ and that quantity plus $\frac12\log3$.
+
+Write $g_v$ for a local gain per mark as in \cite[lines 1235--1244]{O},
+after the flag charge and normalization by $3/2$, in units of $\log p$.
+Write $b_v=\overline{g_v+\delta_v}$, averaging over all twelve
+marks at the same place with the nonnegative height correction
+in \cite[lines 954--972]{O}. Let
+\[
+ m=\ord_p(ABC),\qquad a=\ord_p A\in\{0,m\},
+ \qquad G=.10729,\qquad \gamma_v=Ga .
+\]
+In the notation of \cite[Lemma 3.2]{O}, the normalized first
+magnitude and the sum of the other two magnitudes both equal 1,
+so $x_+=x_-=1$. Write $Z$ for the positive root
+\[
+        Z^3=3Z+2\big(\sqrt{B/A}+\sqrt{C/A}\big).
+\]
+Thus $\mathcal R_X^*=(\log Z)/2$. Take
+$\mathcal P=\{2,3\}\cup\{p:p\mid ABC\}$. Away from $\mathcal P$
+use the unit case of the local rates with mean zero. The comparison
+of \cite[lines 1265--1309]{O} reads
+\begin{equation}\label{eq:X}
+ \sum_{p\in\mathcal P}\sum_{v\mid p}n_v\gamma_v\log p
+ <\frac{H}{12}+\frac{\log Z}2+\frac{\log3}4-.31891
+ +\sum_{p\in\mathcal P}\sum_{v\mid p}n_v(\gamma_v-b_v)\log p .
+\end{equation}
+
+For $m=0$ or $m\ge3$ the following inputs are used.
+\begin{itemize}
+\item For $p>3$, we have $b_v\ge0$ for $m=0$. For $m\ge3$ and
+$p\mid A$, the lower bound for $b_v$ is $.30027$ if $m=3$ and
+$4G+(m-4)\cdot .1162675$ if $m\ge4$. For $m\ge3$ and $p\mid BC$
+it is $-(4-m)_+/8$. These are the $X$ rates in
+\cite[Lemma 5.3 and lines 1826--1832, 1976, 2027--2045]{O}.
+\item For $p=2$ the loss $\gamma_v-b_v$ is at most $3G-1/6$
+if $a\ge3$, $7/24$ if $a=0$ and $m=3$, and $1/6$ otherwise.
+For $p=3$ it is at most $5/36$ by the rational clause.
+These are \cite[Lemmas 6.2 and 6.5, lines 2344--2358, 2612--2617]{O}.
+\end{itemize}
+
+For $m=1,2$ use weight zero. Write $\partial x$ for the first
+coefficient in the difference between the algebraic and bracket
+lifts relative to $\xi=p-\langle p\rangle$, as in
+\cite[lines 1458--1471]{O}. Put $D(x)=\partial x/x$ for $x\ne0$,
+with $D(0)$ immaterial. Arguments are algebraic over $\Q_p$ and
+coefficients may lie in $\mathbb C_p$. By \cite[Lemma 4.1]{O},
+modulo integral elements,
+\[
+ \begin{aligned}
+ D(xy)&\equiv D(x)+D(y) && (xy\ne0),\\
+ (x+y)D(x+y)&\equiv xD(x)+yD(y) &&(x,y\text{ integral}).
+ \end{aligned}
+\]
+For a nonzero rational integer $n$, $v(D(n))\ge-1$, improved to
+zero as a lower bound if $p\nmid n$. Indeed the unramified unit
+formula there gives $D(n)\equiv\ord_p(n)/p$. We only use inequalities
+modulo integral elements. Equivalently, by density we can choose
+algebraic representatives of $D(x)$ modulo integral elements.
+These preserve the two displayed rules, since all multipliers in the
+second rule are integral, and preserve tests of
+$v(sD(s))\ge-\ell$ for integral $s$ and $\ell\ge0$.
+
+For either integral affine coordinate $s$ of $[L(U)]$, given
+$v(\partial s)\ge-\ell$, $\ell\ge0$, the zero-weight test
+\cite[Lemma 5.2, lines 1985--2000]{O} permits
+\[
+ g_v\ \ge\
+ \begin{cases}
+  -\ell/2 & p>3,\\
+  \min(0,1/3-\ell/2) & p=2,\\
+  -5\ell/18+\min(0,(1-2\ell)/9)&p=3 .
+ \end{cases}
+\]
+Here one can use the actual normalized gain before taking the mean.
+At zero weight the lattice is unchanged under the coordinate swap,
+and the two chart representatives, when both are integral, differ by
+a unit scalar. Multiplication by this scalar preserves the kernels
+and the valuations of successive nonzero readings. Thus these tests
+bound the same gain for every admissible $\ell$. This completes the
+description of the input from \pinO.
+
+\subsection{Loss at a pair of fourth roots}
+Put $e_j=\ind_{p=j}$ for $j=2,3$ and
+$d(m)=\min(m,(4-m)_+)$. We will prove
+\begin{equation}\label{eq:localO}
+   Ga-b_v\le\tfrac38 d(m)+\tfrac23 e_2+\tfrac{23}{36}e_3 .
+\end{equation}
+For $m=0$ and $m\ge3$ this follows at once from the rates above.
+Indeed at $p>3$ and $m=3$ the loss is at most
+$\max(3G-.30027,1/8)$, and at $m\ge4$ it is nonpositive.
+
+Suppose $m=1,2$. At the given place group the fourth roots into
+$(t,it)$ and $(-t,-it)$, pairing their three lifts in any order.
+If $p\mid C$, interchange $B,C$ and replace the two roots of
+each pair by their reciprocals in reverse order. Thus in every
+pair we have integral roots $T,iT$, with
+\[
+ v(T^4)=m-a,\qquad v(1-T^4)=a,\qquad
+ U^3(1-T)=\pm i(1+T)
+\]
+at the first point and the corresponding equations at the second.
+Inversion changes only the sign in the cubic equation. We do not
+replace $U$ in this step. Write
+\[
+ b=\ind_{a=0},\qquad w=b-(m-a)/4+2e_2,\qquad
+ z(T)=v(1-T)+v(1+T).
+\]
+We have $w\ge2e_2$ and
+$z(T)+z(iT)=v(1-T^4)=a$, with both summands nonnegative.
+
+We give the calculation at $T$. Since $T^4$ is a signed rational
+quotient, the product rule gives $v(D(T^4))\ge-b$.
+Also $D(T^4)\equiv4D(T)$ modulo integral elements, so
+$v(\partial T)\ge-w$. From the integral sum rule the same bound
+holds for $\partial(1\pm T)$, using the identity for $1-T$ by
+addition of $T$. Consequently
+$v(D(1\pm T))\ge-w-z(T)$. Since $i^2=-1$ and $\zeta^3=1$ we
+have $v(D(i))\ge-e_2$ and $v(D(\zeta))\ge-e_3$. Applying the
+product rule to the cubic equation gives
+\[
+                       v(D(U))\ge-w-z(T)-e_3 .
+\]
+If $v(U)<0$, divide the whole row $L(U)$ by $U$, using the
+same logarithmic bound for $U^{-1}$. In both cases the two new
+coordinates are integral and their first coefficients have valuations
+at least $-w-z(T)-e_3$. Indeed they are differences of integral
+products of $1,\zeta,\zeta^2$ and the integral choice of $U$ or
+$U^{-1}$.
+
+The smaller coordinate valuation is at most $e_3/2$. To see this,
+the row is the image of an integral pair with one coordinate 1,
+under a matrix with integral adjugate and determinant equal up to
+sign to $\zeta-\zeta^2$, whose square is $-3$. Divide by the
+coordinate of smaller valuation to get the integral chart $s$.
+Writing the division as $s y=x$ and using
+$\partial x\equiv y\partial s+s\partial y$ modulo integral elements
+gives
+\[
+              v(\partial s)\ge-\ell,\qquad
+              \ell=w+z(T)+3e_3/2 .
+\]
+Since $\ell\ge2e_2+3e_3/2$, the three zero-weight tests give
+$g_v\ge-\ell/2+e_2/3+e_3/9$.
+
+Average over the two points. Their mean loss, ignoring the
+nonnegative corrections, is at most
+\[
+        Ga+\frac b2-\frac{m-a}{8}+\frac a4
+                   +\frac23 e_2+\frac{23}{36}e_3 .
+\]
+For $a=0$ the first four terms total $1/2-m/8\le3m/8$.
+For $a=m$ they total $(G+1/4)m\le3m/8$. Since $d(m)=m$ here,
+this proves \eqref{eq:localO} for each of the six pairs in the
+sense of its mean, and hence for the whole fiber. Equivalently,
+one may bound a pair of smallest mean at a place of smallest
+corrected mean above each $p$. This is how the formal proof passes
+to the weighted average.
+
+\subsection{The resulting height bound}
+The positive root satisfies $Z\le2.09$, since
+$2(\sqrt{B/A}+\sqrt{C/A})\le2\sqrt2<2.83$ and
+$Z^3-3Z$ is increasing above 1. Using $\log(Z/2)\le Z/2-1$
+gives $(\log Z)/2\le.37$. For the numerical inequalities here one
+may use $.693<\log 2<.694$ and $\log3<1.1$. For example integrate
+the geometric series for $2/(1-x^2)$ up to $1/3$ for $\log2$ and
+$1/2$ for $\log3$, keeping five terms and bounding the integrand
+remainder by $2x^{10}/(1-x_{\max}^2)$.
+
+By unique factorization the left side of \eqref{eq:X} equals $GH$.
+Since $G-1/12=7187/300000$ and
+\[
+ .37+\tfrac14\log3-.31891+\tfrac23\log2+\tfrac{23}{36}\log3
+    <\tfrac{7187}{300000}\cdot90\log 2 ,
+\]
+we obtain
+\begin{equation}\label{eq:Xend}
+    \tfrac{7187}{300000}(H-90\log 2)
+                 <\tfrac38\sum_{p\mid ABC}d(m)\log p .
+\end{equation}
+
+\begin{lemma}[Under \pinO]\label{le:smallfour}
+Let three $G_4$ speeds have a relation $\sum_i a_i v_i=0$ with
+$1\le|a_i|\le U$. Then
+\[
+                 Q_*=\frac{\max_i v_i}{\gcd_i v_i}<2^{90}U^{46}.
+\]
+\end{lemma}
+\begin{proof}
+Set $u_i=v_i/\gcd_j v_j$, $g=\gcd_i(|a_i|u_i)$,
+$C_a=\prod_i|a_i|$ and $A_a=\min_i|a_i|$.
+The three positive integers $|a_i|u_i/g$ have one equal to the
+sum of the other two. They are pairwise coprime since a common
+divisor of two divides the third. Call the largest $A$.
+At a prime put $s_i=\ord_p u_i$, $e_i=\ord_p|a_i|$ and
+$\gamma=\ord_p g$. Some $s_j=0$, so $\gamma\le e_j$ and $g\mid C_a$.
+If $m=s_i+e_i-\gamma>0$, the other two orders are zero.
+For $s_i=0$, $m\le\sum e_j-\gamma$. Otherwise take $s_j=0$
+with $j\ne i$, so $e_j=\gamma$. For the third index $l$,
+$m=s_i-s_l+e_i-e_l$. If $s_i\le s_l$ then $m\le e_i$.
+Otherwise the valuation gap gives $e_l\ge4-m$.
+In all cases $d(m)\le\ord_p(C_a/g)$.
+It follows from \eqref{eq:Xend}, with $b_0=112500/7187$, that
+\[
+ Q_*\le Ag/A_a < 2^{90}(C_a/g)^{b_0}g/A_a
+       \le 2^{90} A_a^{b_0-1} U^{2b_0} \le 2^{90} U^{46}.
+\]
+Here $C_a\le A_a U^2$, $b_0>1$ and $3b_0-1<46$.
+\end{proof}
+
+\section{The cubic case at small coefficients}\label{sec:energy}
+
+For cubic gaps we use an additive argument directly on the graph
+of solutions for each coefficient row. We include the constants in
+the passage from the graph to a progression. The ingredients are
+counting paths, the minimal growth ratio argument of Petridis
+\cite{Pet}, a cyclic model and the Fourier proof of Bogolyubov's lemma.
+
+\begin{lemma}\label{le:energy}
+Let $V\subset\Z$ have $k$ elements. Fix nonzero integers $a,b$ and
+a set $P\subset\Z$ of size at most $k$. Write
+\[
+ \delta=2^{-f},\quad m=18+6f\in\Z_{\ge38},\quad M=2^m,\quad
+ u=240+24m,\quad J=2^u .
+\]
+Suppose $\log_2 k\ge M^{26}$ and at least $\delta k^2$ pairs
+$(x,y)\in V^2$ have $ax+by\in P$. Then some $J$-term integer
+progression with positive difference contains at least $J/M^5$
+members of $V$.
+\end{lemma}
+\begin{proof}
+\emph{Paths.}
+Use these pairs as edges between two copies of $V$. Call an ordered
+left pair bad if it has fewer than $\delta^2 k/128$ common neighbors.
+In the neighborhood $A$ of a uniform right vertex, the expected square
+size is at least $\delta^2 k^2$ by Cauchy, while the expected bad
+count is at most $\delta^2 k^2/128$ by summing over pairs. Thus
+one $A$ has $|A|^2$ minus 64 times its bad count at least
+$\delta^2 k^2/2$. In particular $|A|\ge\delta k/2$. Deleting
+vertices with more than $|A|/4$ bad partners in $A$ removes at most
+$|A|/16$ vertices. We retain a set $S$ of size at least $\delta k/4$.
+
+For $x,x'\in S$, at least $|A|/2$ elements $y\in A$ form good
+pairs with both. Choose common right neighbors $v$ of $x,y$
+and $w$ of $y,x'$. The tuple
+\[
+                 (ax+bv,ay+bv,ay+bw,ax'+bw)\in P^4
+\]
+determines $a(x-x')$ by alternating signs. Fix one representation
+$x-x'$ per difference. Then the tuple also recovers $v,y,w$ in turn.
+Each difference takes at least $\delta k(\delta^2 k/128)^2/4$ tuples.
+It follows that $|S-S|\le2^{16}k\delta^{-5}\le M|S|$.
+
+\emph{Growth.}
+Write $qS$ for a sum of $q$ copies with $0S=\{0\}$.
+Choose nonempty $B\subseteq-S$ minimizing $\rho=|B+S|/|B|\le M$.
+Then $|B+S+C|\le\rho|B+C|$ for every finite $C$. Indeed in adjoining
+$c$ to $C$, write $B'=\{b\in B:b+c\in B+C\}$. The left side
+increases by at most $|B+S|-|B'+S|$, bounded by the increase
+$\rho(|B|-|B'|)$ of the right side. Start at the empty set.
+Iteration gives $|B+qS|\le M^q|B|$. Fix one representation
+$x-y$ per element of $qS-lS$ and encode it together with $b\in B$
+by $(b+x,b+y)$. This recovers the difference and then $b$. Hence
+\begin{equation}\label{eq:growth}
+                  |qS-lS|\le M^{q+l}|S|.
+\end{equation}
+
+\emph{A cyclic model.}
+Put $F=6S-6S$ and $n=4|F|$. For uniform $\theta$ modulo one, every
+nonzero $d\in F$ has $\PP(\|d\theta\|<1/n)=2/n$. By the union bound
+we can choose $r=n\theta$ so that
+\[
+       d\in F,\quad |rd-nz|<1,\quad z\in\Z\quad\Longrightarrow\quad d=0.
+\]
+Restrict to a subset $S'\subset S$ of size at least $|S|/6$ on which
+the fractional parts of $rx$ lie in one half-open sixth of $[0,1)$.
+Send $x\in S'$ to $\lfloor rx\rfloor\bmod n$. This preserves and
+reflects equalities of two sums of $q\le6$ terms each. Indeed for
+a difference $d$ of two such sums, let $w$ be the analogous difference
+of the floors before reduction. Then $|rd-w|<q/6\le1$ for $q>0$,
+and $d\in F$ by padding both sides. Thus $d=0$ implies $w=0$, and
+$n\mid w$ implies $d=0$. In particular the map is injective.
+Its image $A'$ has density $\alpha\ge1/(24M^{12})$ in $\Z/n\Z$
+by \eqref{eq:growth}.
+
+\emph{A progression.}
+Let $g=\ind_{A'}$, $\widehat g(r)=n^{-1}\sum_x g(x)e(-rx/n)$.
+Geometric summation gives $\sum_r|\widehat g(r)|^2=\alpha$ and
+\[
+ \sum_r|\widehat g(r)|^4 e(rh/n)
+       = n^{-3}\#\{(a,b,c,d)\in (A')^4:a+b-c-d=h\}.
+\]
+Keep the frequencies $\Gamma$ with $|\widehat g|\ge\alpha^{3/2}/4$.
+They include zero, number at most $16/\alpha^2\le2^{14}M^{24}$,
+and the omitted fourth powers sum to at most $\alpha^4/16$.
+For all $x\in\Z/n\Z$ put the vectors $(rx/n\bmod1)_{r\in\Gamma}$
+in boxes of side $1/(4J)$. The number of boxes is less than $n$.
+Indeed $n\ge4|S|\ge\delta k$, and
+\[
+   m+(242+24m)\,2^{14}M^{24}
+          \le m+2^{19}M^{25}< M^{26}\le m+\log_2 n ,
+\]
+using $242+24m\le32M$ for $m\ge38$. A nonzero difference $d$
+of two indices in one box gives $\|rd/n\|\le1/(4J)$ on $\Gamma$.
+For $h=id$, $0\le i<J$, all retained phases have nonnegative real
+part. The zero frequency alone contributes $\alpha^4$. Thus every
+$id$ belongs to $2A'-2A'$.
+
+\emph{Lifting.}
+Pull back a representation of each $id$ to get $y_i\in2S'-2S'$.
+Reflection of two-term equalities gives $y_0=0$, and preservation
+gives $y_1\ne0$. The relations $y_i+y_1=y_{i+1}$ follow from
+reflection of six-term equalities, by moving the negative terms
+to the opposite sides. Thus $y_i=i y_1$. This proves distinctness
+without requiring a separate bound on the order of $d$ in the
+cyclic group. By symmetry $T=\{i|y_1|:0\le i<J\}\subseteq2S-2S$.
+Now $S-T\subseteq3S-2S$ has size at most $M^5 |S|$
+by \eqref{eq:growth}. Among the $|S|J$ representations some
+difference occurs at least $J/M^5$ times. Translate $T$ by it.
+\end{proof}
+
+\begin{lemma}[Under \pinP]\label{le:smallthree}
+Under the size and parameter hypotheses of Lemma~\ref{le:energy},
+for any $G_3$ set $V$ of $k$ speeds and nonzero signed integers
+$a,b,c$,
+\[
+           \#\{(v,w,z)\in V^3:a v+b w+c z=0\}<2^{-f} k^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use $P=-cV$. The pair $v,w$ determines $z$, so a violation supplies
+the progression of the previous lemma. Write its hits as
+$d+i b'$, $i\in I\subset[0,J)\cap\Z$, with $b'>0$. No restriction
+on the sign of $d$ is needed. Divide the hits by their common gcd
+$g$ and start at $i_0=\min I$. Then
+\[
+       \frac{d+i b'}g=X+j_i Y,\quad X=\frac{d+i_0 b'}g,\quad
+       Y=\frac{b'}{\gcd(b',g)},\qquad
+       j_i=\frac{i-i_0}{g/\gcd(b',g)} .
+\]
+The $j_i$ are distinct integers in $[0,J)$ since $g\mid(i-i_0)b'$.
+We have $X,Y>0$ and $(X,Y)=1$ since a common divisor divides all
+the normalized hits. Each such hit is 3-powerful by $G_3$, since
+at every prime at least one normalized hit is a unit.
+
+Those at most $J^2/2$ number at most $2^{26}(u+2)^2 J^{2/3}$.
+Indeed each value up to $J^2$ contributes at least $J^{-2/3}$
+to the weighted sum over 3-powerful numbers at the end of
+Lemma~\ref{le:directions}. For the others apply that lemma to
+the distinct directions $(1,j_i)$ with $Q=X+j_iY$ and $U=W_0=J$.
+This gives the same bound. But
+\[
+             M^5\,2^{27}(u+2)^2\le2^{37}M^7<J^{1/3}
+\]
+since $J^{1/3}=2^{80}M^8$. Thus the progression cannot contain
+$J/M^5$ hits. This proves the lemma.
+\end{proof}
+
+\section{Positions admitting a large relation}\label{sec:large}
+
+Let $V$ consist of $k$ speeds in $G_h$ for $h=3,4$, and use
+\eqref{eq:params}. At $j\ge J_h$ put $U=2^j$. We count ordered
+triples $(v,w,z)\in V^3$ admitting a primitive relation
+\[
+       av+bw=cz,\qquad 1\le |a|,|b|,|c|\le U,\qquad
+                          \gcd(|a|,|b|,|c|)=1 .
+\]
+Only existence is counted here. Integer multiples of a row
+will be counted in Section~\ref{sec:assembly}. Put
+\[
+ f(n)=\prod_p p^{\ord_p|n|\bmod 3},\qquad
+ r_h(n)=\begin{cases} f(n)&h=3,\\1&h=4,\end{cases}
+ \qquad \delta_h=\begin{cases} j/64&h=3,\\0&h=4.\end{cases}
+\]
+
+\subsection{A small coefficient set}
+First take triples for which $h=3$ and a relation exists with all
+three $f$ values at most $U^{1/32}$. Fix one such witness per triple.
+The allowed signed coefficients have cardinality
+$A\le2U^{1/3}U^{1/32}=2N^3$ where $N=U^{35/288}$, by writing each
+magnitude as a cube times its residue factor.
+
+Put $L=\lceil N\rceil$. Give $V$ increasing ranks $0,\ldots,k-1$
+and group the ranks into consecutive blocks of $L$, with the last
+block possibly shorter. If $k<L$, we may simply count $k^3$
+triples. Otherwise treat $(v,w)$ as a grid point on the line with
+fixed $a,b,c,z$. If there is another point of $V^2$ on this line
+in the same pair of blocks, record $v,w,a,c$ and the two other
+ranks modulo $L$. This determines the other point, then $b$ by
+subtraction, then $z$, giving at most $k^2 A^2 L^2$ triples.
+
+For a point alone on its line in those blocks record $a,b,c,z$
+and the integer
+\[
+             \operatorname{sgn}(a) B(v)-\operatorname{sgn}(b) B(w)
+\]
+where $B$ is the block index starting at zero. On the line,
+an increase of $av$ forces a decrease of $bw$. Thus equality of
+the recorded integers forces equality of both block indices.
+This gives at most $A^3 k(4\lfloor k/L\rfloor+1)$ further triples.
+Since $N\le L\le2N$ the total in either regime is bounded by
+\begin{equation}\label{eq:alphabet}
+                       64 k^2 U^{35/36}.
+\end{equation}
+
+\subsection{Compressing fractions with a common reference}
+In all remaining cases a cyclic permutation puts a coefficient
+with $r_h(c)\ge 2^{2\delta_h}$ in the last position. Adjust signs
+to retain the displayed equation. There are at most three choices
+of rotation. We first give a counting rule for subsets $S\subseteq V$.
+Fix an arbitrary positive integer $Z$. For each $z\in S$ write
+$z/Z=n/d$ in lowest terms. Suppose
+\[
+    nd\le 2^{3j+1},\qquad (nd)^2\le 2^{2x}F^2 r_h(d)
+\]
+where $x$ is common to the family. The positive squarefree factor
+$F$ may vary with $z$, but $p\mid F$ must imply
+$1\le\ord_p n\le h-2$. We claim
+\begin{equation}\label{eq:sectors}
+      |S|\le3(j+2)2^{x/h+\epsilon_h},\qquad
+         \epsilon_3=j/900,\quad \epsilon_4=j/24.
+\end{equation}
+
+At each prime the distinct signed exponents
+$\ord_p z-\ord_p Z$ differ by at least $h$. Mark no exponent if
+zero occurs. Otherwise, if a positive exponent in $[1,h-2]$
+occurs, mark all the negative exponents. In the remaining case mark
+all the positive exponents. Marked negative exponents have magnitude
+at least two by the gap, and marked positive exponents have
+magnitude at least $h-1$. For each fraction let $S_*$ be the
+squarefree product of its marked primes. At each prime, with
+magnitude $e$ and mark indicator $t$, replace $e$ by
+$\lfloor(e-2t)/h\rfloor$ and restore the sign. For fixed $S_*$
+this is injective. Where zero occurs all nonzero exponents have
+magnitude at least $h$. Where zero is absent the mark indicator
+determines the sign. Within a sign the gaps ensure injectivity.
+
+Let $C$ be the product of the two compressed coordinates, and put
+$b_3=1$, $b_4=2$. Prime by prime,
+\[
+               C^{2h}S_*^{2b_h} F^2 r_h(d)\ \mid\ (nd)^2 .
+\]
+Indeed the discarded magnitude $e-h\lfloor(e-2t)/h\rfloor$
+is at least two at a marked prime. For a negative exponent and
+$h=3$ it pays also $(e\bmod3)/2$, since $1+(e\bmod3)/2\le2$
+and at an unmarked prime the discarded amount is $e\bmod3$.
+At a prime in $F$ the exponent is positive and unmarked, with
+discarded magnitude at least one. This proves the divisibility.
+
+Consequently $C\le2^{x/h} S_*^{-b_h/h}$. For a specified $S_*$ the
+number of positive integer pairs with this product bound is at most
+$3(j+2)2^{x/h}S_*^{-b_h/h}$. Sum over the first coordinate up to
+$2^{3j+1}$, using $C\le nd$, and use the harmonic sum bound.
+If $S$ is nonempty every possible marked prime divides the $nd$
+of any fixed member. There are at most $3j+1$ such primes. The
+sum over squarefree products of their weights $S_*^{-b_h/h}$
+is at most
+\[
+    \prod_p(1+p^{-b_h/h})\le
+        \exp\!\left(\frac{(3j+1)^{1-b_h/h}}{1-b_h/h}\right)
+        \le 2^{\epsilon_h},
+\]
+where the product here is restricted to those primes. The first
+bound uses $\log(1+x)\le x$ and integration of the decreasing
+power from zero. For $h=3$ use $3j+1\le3.0001j$ and
+$(3.0001)^2<(2\cdot .693/2700)^3 2^{36}$. For $h=4$ use
+$4(3j+1)\le(.693j/24)^2$ at $j=14400$ and thereafter by dividing
+by $j$. This proves \eqref{eq:sectors}.
+
+\subsection{Two applications}
+Fix $v,w$ after rotation. Write
+\[
+ g=\gcd(v,w),\qquad X=v/g,\quad Y=w/g,\quad
+ z/g=Q/\gamma\ \text{in lowest terms},\qquad d=\gcd(|a|,|b|).
+\]
+Then $\gamma(aX+bY)=cQ$. Thus $\gamma\mid c$ and $d\mid Q$
+since $(d,c)=1$. Moreover $Q$ is $h$-powerful. Every positive
+exponent comes from a gap to the lower of the levels of $v,w$.
+
+For $Q\le2U^2$ apply \eqref{eq:sectors} directly with reference $g$,
+$F=1$ and $x=1+3j-\delta_h$. Indeed, putting $C=|c|/\gamma$,
+\[
+   Q\gamma C\le2U^3,\qquad 2^{2\delta_h}\le r_h(c)
+                  \le r_h(\gamma)C\le r_h(\gamma)C^2.
+\]
+The middle inequality follows prime by prime since the residue
+of a sum modulo three is at most the residue of the first summand
+plus the second summand.
+
+For $Q>2U^2$ put $a=d\alpha$, $b=d\beta$,
+$P_*=\max(|\alpha|,|\beta|)$ and $J'=\alpha X+\beta Y=(c/\gamma)(Q/d)$.
+We adjust the low orders in $Q/d$. At each order $m=\ord_p(Q/d)$
+with $1\le m<h$ put $e=\ord_p d$, so $e+m\ge h$. If $e\ge m$,
+put $p^m$ in $E$. Otherwise put $p$ in $F$. In the latter case
+$m=h-1$ and $1\le e\le h-2$, since $h=3,4$. Taking products gives
+\begin{equation}\label{eq:repair}
+ EF\mid d,\qquad Q'=\frac{FQ}{dE}\ \text{is $h$-powerful},\qquad
+ Q'>2(FP_*)^2,\qquad FJ'/Q'=E(c/\gamma).
+\end{equation}
+For the strict inequality use
+$dE(FP_*)^2\le F(dP_*)^2\le FU^2$. The last quotient is a nonzero
+integer of magnitude at most $U^2$ since $E\le d\le U$.
+
+Divide the possibilities into $W'/2<FP_*\le W'$ for $W'=2^i$,
+$0\le i\le j$. By \eqref{eq:repair}, $Q'>(W')^2/2$, so we may
+apply Lemma~\ref{le:directions} to the rows $F(\alpha,\beta)$.
+This gives at most $2^{26}(j+2)^2(W')^{2/h}$ distinct values of
+\[
+             Z=|\alpha v+\beta w|>0,
+\]
+since a direction fixes its primitive row up to sign. For each such
+reference $Z$ we have $z/Z=d/|c|$ in lowest terms. Each prime of
+$F$ has numerator exponent between 1 and $h-2$. Also
+\[
+           d|c|\le U^2/P_*<2FU^2/W',\quad d|c|\le U^2,\quad
+           r_h(c)\ge2^{2\delta_h}.
+\]
+Thus \eqref{eq:sectors} applies with $x=1+2j-i-\delta_h$.
+The prime choices in $F$ can vary with the fraction because the
+compression only uses the signed exponents and their common
+marking rule.
+
+\begin{proposition}[Under \pinP]\label{pr:positions}
+For $U=2^j$, $j\ge J_h$, the total number of ordered triples
+admitting such a primitive relation is at most $k^2 U^{1-\sigma_h}$,
+where $\sigma_3=1/256$ and $\sigma_4=1/5$.
+\end{proposition}
+\begin{proof}
+For fixed $v,w$, combining the two bounds in a single dyadic box
+gives at most
+\[
+  2^{28}(j+2)^3 2^{(1+3j-\delta_h)/h+\epsilon_h}
+\]
+choices for $z$, since $2i+1+2j-i\le1+3j$. Add the $j+1$ boxes
+and the bound in the direct case. The coefficient in front of
+the power of two is at most $2^{29}(j+2)^4$. This gives at most
+$k^2 U^{1-\sigma_h}/2$ triples even with the three rotations,
+because
+\[
+  31+4\log_2(j+2)+(1+3j-\delta_h)/h+\epsilon_h
+                   \le (1-\sigma_h)j-1 .
+\]
+To verify the last line, bound $\log_2(j+2)$ by $20+j/65536$
+for $h=3$ and by $14+j/8192$ for $h=4$. These follow from
+$\log x\le x-1$ applied to $(j+2)/2^{20}$ and $(j+2)/2^{14}$,
+using $\log2>.693$. The resulting linear inequalities hold at $J_h$
+and improve thereafter. The bound in \eqref{eq:alphabet} uses at
+most the other half since $6+35j/36\le(1-1/256)j-1$.
+\end{proof}
+
+\section{Counting all relation rows}\label{sec:assembly}
+
+For a speed triple write $Q_*$ for its maximum divided by its common
+gcd. Let $N(X)$ count ordered triples with $Q_*\le X$. Use the
+compressed integers $x_i$ of Section~\ref{sec:selection}. When
+$h=4$,
+\begin{equation}\label{eq:crudeX}
+                           N(X)\le k X^{3/4}.
+\end{equation}
+Indeed the three compressed quotients by their gcd are at most
+$X^{1/4}$ each. Given the first position they determine that gcd
+and the entire triple.
+
+\subsection{The cubic count by repeated squaring}
+For $h=3$ put $T=\lfloor X^{1/3}\rfloor$ and suppose $X\ge1$.
+Let $E_m$ count solutions of
+\[
+      x\prod_{\nu=1}^m a_\nu=y\prod_{\nu=1}^m b_\nu,\qquad
+      x,y\in\{x_1,\ldots,x_k\},\qquad 1\le a_\nu,b_\nu\le T
+\]
+in integers. Then $N(X)\le T E_1$. Indeed for a compressed triple
+$x,y,z$ with gcd $g$, its quotients $x/g,y/g,z/g$ are at most $T$.
+Record $x,y,y/g,x/g$ in $E_1$ and append $z/g$. This recovers the
+triple.
+
+Cauchy's inequality over $x$ gives $E_m^2\le k E_{2m}$.
+In detail, if two solutions at the same $x$ have second entries $y,z$
+and lists $(a,b),(a',b')$, then $(y,z)$ with concatenated lists
+$(b,a')$ and $(b',a)$ is counted by $E_{2m}$. The record is injective
+since the lists split at $m$ and the first equation determines $x$.
+For each fixed $x,y$ another application of Cauchy, now over the
+common product, bounds the count by $\sum_n r_m(n)^2$ where $r_m(n)$
+counts lists of length $m$ and product $n$ from $[1,T]$. Multiplication
+by $x$ or by $y$ preserves this sum of squares.
+
+Write $\tau_m$ for the count with the entry bound dropped.
+We have $\tau_m(uv)\le\tau_m(u)\tau_m(v)$ since every ordered
+factorization of $uv$ splits into two by distributing the prime
+exponents of $u$ among the entries up to the available multiplicities.
+Fixing the first $m-1$ entries and summing reciprocals gives
+$\sum_{n\le T}\tau_m(n)\le T(1+\log T)^{m-1}$. Hence
+\[
+   \sum_n r_m(n)^2
+     \le\sum_{1\le a_1,\ldots,a_m\le T}\tau_m(a_1\cdots a_m)
+     \le\big[T(1+\log T)^{m-1}\big]^m .
+\]
+For $m$ a power of two, iteration gives
+$E_1^m\le k^{m-1} E_m\le k^{m+1}[T(1+\log T)^{m-1}]^m$.
+Taking $m=256$ yields
+\begin{equation}\label{eq:cubX}
+       N(X)\le k^{1+1/256}X^{11/16}\qquad(X\ge 2^{2^{19}}).
+\end{equation}
+Indeed for $x=\log_2 X\ge 2^{19}$ we have
+$1+\log T\le x\le 2^{x/12288}$ by monotonicity of $(\log x)/x$
+on this range, and $2/3+255/12288<11/16$.
+
+\subsection{Two independent rows}
+Fix a triple in \eqref{eq:n}. Consider all nonzero integer relation
+rows in $[-K,K]^3$, temporarily allowing zero coordinates. Divide the
+speed triple by its common gcd to get a primitive vector $v$ of maximum
+norm $Q_*$. Choose a shortest nonzero row $u$ in maximum norm, say
+$\|u\|_\infty=L\le K$. For each row $s$ we have
+\[
+        u\times s=t v,\qquad t\in\Z,\qquad |t|Q_*\le 2LK.
+\]
+Indeed the cross product is parallel to $v$, and primitivity gives
+integrality by B\'ezout. If the rows span a plane then some $t$ is
+nonzero and $Q_*\le2LK$. Rows at the same $t$ differ by a multiple
+of $u$. In a coordinate realizing $L$ they are separated by at least
+$L$, since a smaller nonzero difference would itself be a shorter
+relation in the box. There are at most
+\[
+        (1+4LK/Q_*)(1+2K/L)\le 18 K^2/Q_*
+\]
+rows in this case.
+
+Every pair height is at most $Q_*$, so $Q_*>R$. At either value of $h$
+we may use $N(X)\le k^{1+1/256}X^{3/4}$ for $X\ge R$ by
+\eqref{eq:cubX} and \eqref{eq:crudeX}. In the cubic case the threshold
+gives $\log_2 R\ge 2^{19}$. Summing on $2^i R<Q_*\le2^{i+1}R$,
+$i\ge0$, gives a total at most
+\[
+ \frac{18\cdot 2^{3/4}}{1-2^{-1/4}} K^2 k^{1+1/256} R^{-1/4}
+ \le 2^{10+2\kappa} k^{3+1/256-1/40}<2^{-100} k^3 .
+\]
+The last inequality uses $\log_2 k\ge\max(500000,180\kappa)$.
+
+\subsection{One line and its multiples}
+When the span has dimension one, all rows are integer multiples
+of a primitive row by B\'ezout. Only lines with all three coordinates
+nonzero on a generator count. Put the maximum absolute primitive
+coefficient in $(U/2,U]$, $U=2^j$, $j\ge0$. The number of multiples,
+including both signs, is at most $4K/U$.
+
+In the quartic case and $j<J_4$, Lemma~\ref{le:smallfour} bounds $Q_*$
+by $2^{90}U^{46}$. Applying \eqref{eq:crudeX} gives a total at most
+\[
+             4 kK\,2^{68}\sum_{0\le j<J_4}2^{(67/2)j}
+                <2^{70+(67/2)J_4+\kappa} k^2 <2^{-100}k^3 .
+\]
+Here $(67/2)J_4=482400$ and $\kappa=2750$.
+In the cubic case use Lemma~\ref{le:smallthree} with $f=5J_3/2$,
+so $m=18+15J_3$ and the size requirement is exactly the one
+in Theorem~\ref{th:cubic}. Counting at most $(2U)^3$ coefficient
+triples even without primitivity gives at most
+\[
+         32 k^2 K\,2^{-f}\sum_{0\le j<J_3}2^{2j}
+              <2^{5-J_3/2+\kappa} k^3<2^{-100}k^3.
+\]
+Finally for $j\ge J_h$, Proposition~\ref{pr:positions} gives at most
+\[
+             4k^2 K \frac{2^{-\sigma_h J_h}}{1-2^{-\sigma_h}}
+                    < 2^{-100}k^3 .
+\]
+Indeed $1/(1-2^{-\sigma})\le4/\sigma$ for $0<\sigma\le1$ by
+concavity of $1-2^{-\sigma}$, and $\sigma_h J_h$ equals $2^{28}$ or
+$2880$ respectively.
+
+Each speed triple has thus been counted with the multiplicity of its
+admissible relation rows. We obtain $\mathcal N<2^{-70} k^3$ in
+both cases. Proposition~\ref{pr:transfer} proves
+Theorems~\ref{th:cubic} and~\ref{th:quartic}. Both use \pinP\ for
+large coefficients. Only small coefficients in the quartic case
+require~\pinO.
+
+\section{Formal scope}\label{sec:formal}
+
+The companion formalization uses Lean 4.24.0 and Mathlib v4.24.0.
+The public statements in \code{Conventions.lean} use the namespace
+\code{Runner.Article}. In them \code{proportion} is Lebesgue measure on
+$[0,1)$ with a strict distance test and a radius as argument.
+The identity \code{proportion_eq} converts $x/(2k)$ to the internal
+parameter $x$. The distance is an infimum over the integers.
+The proof of \code{peak_eq} identifies the supremum on the half-open
+period with the attained maximum, using periodicity. The predicates
+\code{sparse} and \code{separated} use the floor of $Ck$ and absolute
+differences of prime valuations, respectively.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.21}
+\begin{tabular}{@{}lll@{}}
+\hline
+Statement & In \code{Runner.Article} & Comparison inputs\\
+\hline
+Theorem~\ref{th:sparse} & \code{one} & none\\
+$G_2$ and squares & \code{one_gap} & none\\
+Unbounded $\mu$ example & \code{growing_width} & none\\
+Theorem~\ref{th:uniform} & \code{two} & none\\
+Theorem~\ref{th:cubic} & \code{three} & \code{Rational.PInput}\\
+Theorem~\ref{th:quartic} & \code{four} & \code{Rational.PInput} and \code{Twelve.OInput}\\
+\hline
+\end{tabular}
+\end{center}
+
+\paragraph{Quantifiers in the formal statements.}
+Theorem~\ref{th:sparse} takes a sequence of finite sets and functions
+of $k$ for the phases and the width. Its hypotheses on size, positivity
+and phases need hold only eventually. The estimate behind it,
+\code{sparse_uniform}, puts the eventual quantifier before the choice
+of phases and width. The statement \code{one_gap} also puts the
+eventual quantifier before the choice of the speed set. In particular
+a counterexample to its conclusion at arbitrarily large sizes would
+violate a single eventual assertion. Theorem~\ref{th:uniform} has no
+eventual quantifier. It gives the whole strict inequality on $[1,2]$.
+
+In the last two statements the input consists of the indicated
+comparison proof or proofs, the lower bound on the integer $k$, the
+cardinality, positivity and gap or power hypotheses. In
+\code{four} the exponent in the power alternative is common to all
+speeds. The conclusion \code{high} concerns zero phases. The measure
+conclusion is quantified over every function $\N\to\R$, since any
+assignment on the finite set extends to such a function. These two
+conclusions use the same size threshold.
+
+\paragraph{What the inputs retain.}
+For \pinP, \code{Rational.Pivots} asks for continuity in the scaled
+shift and a column satisfying \eqref{eq:flag} at each nonnegative
+rational multiple of $\log p$. It does not need to test that the
+column minimizes the reading. All occupied slots are among
+$0,\ldots,\lfloor T\rfloor$, since $p^{\lfloor T\rfloor+1}>T$.
+The endpoint \code{Rational.cut} is
+$\min(T,p^{s+1})/\min(T,p^s)$. This is exactly the upper limit in
+the gain integral when $p^s<T$ and gives an empty interval otherwise.
+
+\clearpage
+\noindent
+The following intermediate declarations are in \code{Runner} or its
+indicated subnamespaces. They give entry points for reading the
+proofs in the same order as the paper.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{}}
+\hline
+Sections & Selected declarations\\
+\hline
+\ref{sec:handoff}--\ref{sec:graph} &
+ \code{Line.cover}, \code{exposure}, \code{reduce_pairs}\\
+\ref{sec:uniform} &
+ \code{panel30}, \code{panel232}, \code{margin_strict}, \code{uniform_survival}\\
+\ref{sec:discard}--\ref{sec:second} &
+ \code{short_cover}, \code{label_discrepancy}, \code{decorrelate}\\
+\ref{sec:three} &
+ \code{moving_moment}, \code{certificates}, \code{sparse_uniform}\\
+\ref{sec:cubicminor}--\ref{sec:selection} &
+ \code{Trio.minorant}, \code{Trio.World.observed}, \code{Trio.World.transfer}\\
+\ref{sec:pins}--\ref{sec:directions} &
+ \code{Rational.PInput.specialize}, \code{Rational.contact}, \code{Directions.count}\\
+\ref{sec:O} &
+ \code{Twelve.fromPair}, \code{Twelve.fibre_estimate}, \code{Trio.quartic_arithmetic}\\
+\ref{sec:energy} & \code{Graphs.Graph.progression}, \code{Graphs.graph_sparse}\\
+\ref{sec:large} & \code{Sectors.feasible_count}, \code{Sectors.position_count}\\
+\ref{sec:assembly} &
+ \code{Trio.fiber_count}, \code{Trio.row_count_cases}, \code{Trio.few_relations}\\
+\hline
+\end{tabular}
+\end{center}
+
+The equivalences \code{Sources.height} and \code{Sources.x_cover}
+in \code{Runner.Article} expand the two hypothesis types. The first
+retains the height comparison and the local pivot data for the
+rational mark. The second retains the $X$ comparison and the local
+conditions for primitive integer sums, including the chart with
+zero flag weight. The proof of the contact bound in
+Section~\ref{sec:pins} and the proof of the paired losses in
+Section~\ref{sec:O} start from those data. All conversions into
+counting estimates are part of the formal proofs. Neither upstream
+comparison is proved here.
+
+For \pinO, \code{Twelve.LowFibre} requires twelve chart tests in
+six adjacent pairs, with the mean of the twelve gains at most the
+corrected mean. The actual twelve marks supply witnesses because the
+corrections are nonnegative. The formal implication only uses the
+equations at each pair, so it can forget distinctness and admit either
+sign in the cubic equation. The coefficient data in \code{Twelve.Coeff}
+allow a field for the arguments and its completion for the outputs.
+The passage to representatives modulo integral elements is proved
+within the development.
+
+\paragraph{Finite inequalities.}
+The prime bounds of Section~\ref{sec:graph} use rational witnesses
+at the 97 primes through 512. The proof \code{prime_sweep} identifies
+the list by testing primality. In Section~\ref{sec:uniform} each row
+gives a sufficient inequality on an entire subinterval. The proofs
+\code{panel30} and \code{panel232} combine sixteen rows each. Neither
+the choice of rounding rule nor a numerical search for the parameters
+is needed by the checker.
+
+For Section~\ref{sec:three} there are two ways to check positivity.
+The paper gives the leading minors. The three modules \code{Orbit.Column1}
+to \code{Orbit.Column3} give identities expressing the same forms as
+rationally weighted sums of squares. For the integer test at
+$N<6$, \code{Column.smallCheck} loops over the six counts,
+reducing the remaining budget at each step. The lemma
+\code{Column.tuple} proves coverage. For $N\ge6$ the three
+proofs use the square identities and linear inequalities, with no
+cutoff on the counts.
+
+\paragraph{Replay.}
+The separate replay in \code{Kernel.lean} imports the library and
+checks the project declarations in dependency order. It checks
+which comparison types occur in the public statements and in their
+transitive dependencies. The only foundational principles used are
+propositional extensionality, classical choice and quotient soundness.
+No proof depends on a computation for a fixed number of runners.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\markboth{References}{References}
+\small\raggedright
+\bibitem{Al} J. Allikvere, \emph{Fourteen and fifteen lonely runners},
+\arx{2609.02604}.
+\bibitem{Al16} J. Allikvere, \emph{Sixteen lonely runners: manuscript,
+prime certificates, geometric proof sources, and audit code},
+\zen{23304361}.
+\bibitem{BE} M. Beck and S. Everett, \emph{Lonely runner relations},
+\arx{2609.06259}.
+\bibitem{BCS} M. Blanco, F. Criado and F. Santos, \emph{Coloopless
+zonotopes and counterexamples to the Shifted Lonely Runner Conjecture},
+\arx{2603.24784v4}.
+\bibitem{Capco} J. Capco, \emph{Loneliness time with particular denominator},
+\arx{2612.37624v1}.
+\bibitem{DN} B. Dumitru and M. Nacu, \emph{The lonely runner conjecture for
+speeds slightly above twice the number of runners},
+\arx{2612.35780v1}, also
+\href{https://hexagonmath.org/pdf/2612.01658v1}{Hexagon 2612.01658v1}.
+\bibitem{Fang} C. Fang, \emph{Compatible local replacements for shifted
+lonely runners}, \href{https://hexagonmath.org/pdf/2611.01188v1}{Hexagon 2611.01188v1}.
+\bibitem{FS} H. T. Fan and A. Sun, \emph{Amending the Lonely Runner
+Spectrum Conjecture}, \arx{2306.10417}.
+\bibitem{GW} B. Green and A. Walker, \emph{Extremal problems for GCDs},
+\arx{2012.02078}.
+\bibitem{HJ} X. Hu and Y. Jing, \emph{Near optimal gap in the Lonely
+Runner Conjecture}, \arx{2610.23790}.
+\bibitem{P} OpenAI, \emph{Absolute spectral height inequalities on the
+projective line}, 14 December 2026, preprint, \pinP\ (Theorem 2.1,
+lines 663--853, with \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/build/main.tex\#L938-L952}{Lemma 2.2, lines 938--952}).
+Git blob \code{35e2df39e877a246ec713b755ec3d49077cfd6c3}.
+\bibitem{O} OpenAI, \emph{Beal's conjecture and primes of order three},
+14 December 2026, preprint, \pinO\ (\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/build/main.tex\#L711-L2690}{Sections 3--6,
+lines 711--2690}, comparison at lines 1276--1309).
+Git blob \code{45b9668f2eb9f6341586a3dc16d1b65d7ddaf8f5}.
+\bibitem{Peng} F. Peng, \emph{Reflections and lonely runners},
+\arx{2612.20846v2}.
+\bibitem{Pet} G. Petridis, \emph{New proofs of Pl\"unnecke-type
+estimates for product sets in groups}, \arx{1101.3507}.
+\bibitem{Pezz} L. Pezzullo, \emph{A bound on the sum of subset gcds
+in the lonely runner problem},
+\href{https://hexagonmath.org/pdf/2612.04255v1}{Hexagon 2612.04255v1}.
+\bibitem{Pol} D. Poliakova, \emph{More (shifted) runners, less loneliness},
+\arx{2609.23952v1}.
+\bibitem{Ro8} M. Rosenfeld, \emph{The lonely runner conjecture holds
+for eight runners}, \arx{2509.14111}.
+\bibitem{Ro9} M. Rosenfeld, \emph{The lonely runner conjecture holds
+for nine runners}, \arx{2512.01912}.
+\bibitem{Si18} D. H. Silver, \emph{Unconditional computer-assisted proofs
+and Lean 4 verification of the lonely runner conjecture up to 18 runners},
+\zen{24641893}.
+\bibitem{Si19} D. H. Silver, \emph{The lonely runner conjecture for
+19 runners and unconditional Lean 4 companion theorems}, \zen{24822931}.
+\bibitem{ST} T. Sungkawichai and T. Trakulthongchai,
+\emph{Eleven, twelve, and thirteen lonely runners}, \arx{2604.23906}.
+\bibitem{To} W. Toner, \emph{Seventeen lonely runners, assuming sixteen},
+\zen{23552885}.
+\bibitem{Tr} T. Trakulthongchai, \emph{Nine and ten lonely runners},
+\arx{2511.22427}.
+\end{thebibliography}
+\end{document}
